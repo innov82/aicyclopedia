@@ -3,6 +3,7 @@ import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { LEGAL_PAGES } from "@/lib/legal";
+import { redirectLegacyPath } from "@/lib/legacy-redirect";
 import { routeTree } from "@/routeTree.gen";
 
 // Match routes without running loaders or rendering: loaders may need a server or
@@ -28,5 +29,20 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
     expect(router.matchRoutes("/workflows/ad-leak-finder").at(-1)?.routeId).toBe("/workflows/$slug");
+  });
+
+  it("redirects an old tools URL home with a 301 while a current route stays reachable", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/tools/example/").at(-1)?.routeId).toBe("/$");
+    expect(router.matchRoutes("/about").at(-1)?.routeId).toBe("/about");
+
+    expect.assertions(4);
+    try {
+      redirectLegacyPath("/tools/example/");
+    } catch (error) {
+      expect(error).toMatchObject({ status: 301 });
+      expect(error).toMatchObject({ options: { to: "/", replace: true } });
+    }
   });
 });
