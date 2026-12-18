@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FlaskConical } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { StatusBadge } from "@/components/status-badge";
-import { STATUS_META, getCategory, type Workflow } from "@/lib/workflows";
+import { getCategory, workflowAction, type Workflow } from "@/lib/workflows";
 
 interface WorkflowRowProps {
   workflow: Workflow;
@@ -15,6 +15,16 @@ interface WorkflowRowProps {
 /** A bordered card that holds product rows. */
 export function WorkflowList({ children }: { children: ReactNode }) {
   return <ul className="divide-y overflow-hidden rounded-2xl border bg-card">{children}</ul>;
+}
+
+/** Marks a product whose page has a hands-on preview. */
+export function PreviewTag() {
+  return (
+    <span className="eyebrow inline-flex shrink-0 items-center gap-1.5 rounded-full border border-primary px-2.5 py-1 leading-none text-primary">
+      <FlaskConical aria-hidden="true" className="size-3" strokeWidth={2.5} />
+      Hands-on preview
+    </span>
+  );
 }
 
 export function WorkflowRow({
@@ -36,6 +46,7 @@ export function WorkflowRow({
             {workflow.name}
           </Heading>
           <StatusBadge status={workflow.status} />
+          {workflow.preview && <PreviewTag />}
         </div>
         <p className="mt-2 text-base text-muted-foreground sm:text-lg">{workflow.job}</p>
         {(showCategory || (matchedTerms && matchedTerms.length > 0)) && (
@@ -47,7 +58,7 @@ export function WorkflowRow({
         )}
         <div className="mt-4 flex items-center justify-between gap-3">
           <span className="text-sm font-semibold text-primary underline-offset-4 group-hover:underline">
-            {STATUS_META[workflow.status].action}
+            {workflowAction(workflow)}
           </span>
           <span className="grid size-10 shrink-0 place-items-center rounded-full border border-input bg-background transition-colors group-hover:border-primary group-hover:bg-accent">
             <ArrowUpRight

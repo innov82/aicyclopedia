@@ -32,7 +32,7 @@ const sections: LegalSection[] = [
       <ul>
         <li>Every page has one main heading and headings in order.</li>
         <li>A “Skip to content” link is the first thing a keyboard reaches.</li>
-        <li>Search, saving tasks and filters work from the keyboard, with a visible focus outline.</li>
+        <li>Search, saving tasks, filters and the product previews work from the keyboard, with a visible focus outline.</li>
         <li>Form fields have labels, and results and errors are announced to screen readers.</li>
         <li>The “In development” status is written as text, not shown by colour alone.</li>
         <li>Pages reflow for phones without sideways scrolling of the page.</li>

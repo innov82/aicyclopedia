@@ -20,7 +20,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          This site is free to use, and no product on it has been released. There are no paid plans, no subscriptions, no checkout and
+          This site is free to use, including the product previews. There are no paid plans, no subscriptions, no checkout and
           no way to enter payment details anywhere on this site. We have never charged a visitor,
           so there are no purchases to refund.
         </p>

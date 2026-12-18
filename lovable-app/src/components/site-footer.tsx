@@ -9,8 +9,8 @@ export function SiteFooter() {
         <div>
           <p className="font-display text-2xl font-semibold tracking-tight">Aicyclopedia</p>
           <p className="mt-2 max-w-md text-muted-foreground">
-            Focused AI products for real-world jobs, built, owned and operated by Aicyclopedia; all
-            currently in development.
+            One home for focused AI products, each made for one real-world job. Built, owned and
+            run by Aicyclopedia. In development.
           </p>
         </div>
         <nav
@@ -18,7 +18,7 @@ export function SiteFooter() {
           className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium md:justify-end"
         >
           <Link to="/workflows" className="underline-offset-4 hover:underline">
-            Products in development
+            Products
           </Link>
           <Link to="/workspace" className="underline-offset-4 hover:underline">
             Workspace

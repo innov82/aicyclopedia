@@ -14,12 +14,12 @@ export const Route = createFileRoute("/workflows/")({
       {
         name: "description",
         content:
-          "Every product Aicyclopedia is building, by category: Travel & points, Money & taxes, Home & property, Business. All are in development; none is released yet.",
+          "Every product Aicyclopedia is building, by job type: Travel & points, Money & taxes, Home & property, Business. All are in development; several have a hands-on preview.",
       },
       { property: "og:title", content: "Products in development — Aicyclopedia" },
       {
         property: "og:description",
-        content: "The products Aicyclopedia is building, by category. All in development.",
+        content: "The products Aicyclopedia is building, by job type. In development, with hands-on previews.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/workflows" },
@@ -39,12 +39,14 @@ function Workflows() {
   const { category } = Route.useSearch();
   const active = isCategoryId(category) ? category : null;
   const categories = active ? CATEGORIES.filter((c) => c.id === active) : CATEGORIES;
+  const previewCount = WORKFLOWS.filter((w) => w.preview !== null).length;
 
   return (
     <>
-      <PageIntro eyebrow="The catalogue" title="Products in development">
-        {WORKFLOWS.length} owned products across four job types. Open one to see its planned output,
-        what you would bring and its limits.
+      <PageIntro eyebrow="The catalogue" title="Products by job">
+        {WORKFLOWS.length} products across four job types, all built and run by Aicyclopedia. Open
+        one to see what you bring and what you get
+        {previewCount > 0 ? `; ${previewCount} have a hands-on preview you can use now.` : "."}
       </PageIntro>
 
       <div className="shell pt-10 sm:pt-14">
