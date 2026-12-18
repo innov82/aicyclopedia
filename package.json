@@ -29,13 +29,11 @@
     "socket.io": "^4.7.1"
   },
   "scripts": {
-    "start": "npm run server",
-    "start:dev": "npm run dev-server",
-    "react-start": "react-scripts start",
-    "server": "cross-env NODE_ENV=production node app.js",
-    "dev-server": "cross-env NODE_ENV=development nodemon app.js",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  }
+    "start": "node app.js",
+    "build": "node --check app.js && node --check src/server.js && node --check workbench/app.js",
+    "test": "npm run build"
+  },
+  "name": "aicyclopedia-workbench",
+  "version": "0.1.0",
+  "private": true
 }
