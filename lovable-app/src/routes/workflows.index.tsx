@@ -30,7 +30,8 @@ export const Route = createFileRoute("/workflows/")({
   component: Workflows,
 });
 
-const chip = "rounded-full border px-4 py-2 text-sm font-medium transition-colors";
+const chip =
+  "inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-medium transition-colors";
 const chipOn = "border-primary bg-primary text-primary-foreground";
 const chipOff = "border-input bg-card hover:border-primary hover:text-primary";
 
@@ -42,8 +43,8 @@ function Workflows() {
   return (
     <>
       <PageIntro eyebrow="The catalogue" title="Products in development">
-        {WORKFLOWS.length} products, all owned and being built by Aicyclopedia. None is released yet: each page
-        says what the product is planned to produce and what it won't do.
+        {WORKFLOWS.length} owned products across four job types. Open one to see its planned output,
+        what you would bring and its limits.
       </PageIntro>
 
       <div className="shell pt-10 sm:pt-14">
@@ -68,7 +69,7 @@ function Workflows() {
           ))}
         </nav>
 
-        <div className="mt-12 space-y-14">
+        <div className="mt-10 space-y-10 sm:mt-12 sm:space-y-12">
           {categories.map((c) => {
             const items = WORKFLOWS.filter((w) => w.category === c.id);
             return (
@@ -100,7 +101,9 @@ function Workflows() {
           <h2 id="legend-heading" className="text-2xl font-semibold">
             What “In development” means
           </h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{STATUS_META["in-development"].meaning}</p>
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+            {STATUS_META["in-development"].meaning}
+          </p>
         </section>
       </div>
     </>

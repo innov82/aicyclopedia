@@ -9,11 +9,14 @@ export function SiteFooter() {
         <div>
           <p className="font-display text-2xl font-semibold tracking-tight">Aicyclopedia</p>
           <p className="mt-2 max-w-md text-muted-foreground">
-            Focused AI products for real-world jobs, built, owned and operated by Aicyclopedia.
-            Every product is in development. None is released yet.
+            Focused AI products for real-world jobs, built, owned and operated by Aicyclopedia; all
+            currently in development.
           </p>
         </div>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium md:justify-end">
+        <nav
+          aria-label="Footer"
+          className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium md:justify-end"
+        >
           <Link to="/workflows" className="underline-offset-4 hover:underline">
             Products in development
           </Link>
@@ -31,7 +34,10 @@ export function SiteFooter() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {LEGAL_PAGES.map((page) => (
               <li key={page.to}>
-                <Link to={page.to} className="underline-offset-4 hover:text-foreground hover:underline">
+                <Link
+                  to={page.to}
+                  className="underline-offset-4 hover:text-foreground hover:underline"
+                >
                   {page.label}
                 </Link>
               </li>
