@@ -22,7 +22,8 @@ describe("task search", () => {
     expect(searchWorkflows("help me with the")).toEqual([]);
   });
 
-  it("has exactly one working workflow", () => {
-    expect(WORKFLOWS.filter((w) => w.status === "try-now").map((w) => w.slug)).toEqual(["ad-leak-finder"]);
+  it("marks every product, Ad Leak Finder included, as in development", () => {
+    expect(WORKFLOWS.map((w) => w.status)).toEqual(WORKFLOWS.map(() => "in-development"));
+    expect(WORKFLOWS.map((w) => w.slug)).toContain("ad-leak-finder");
   });
 });

@@ -19,7 +19,7 @@ const sections: LegalSection[] = [
     heading: "What we aim for",
     body: (
       <p>
-        We want everyone to be able to bring a job here and use what works. We build towards the
+        We want everyone to be able to use this site. We build towards the
         Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. The site has not been
         independently audited, so we don't claim that it fully meets them.
       </p>
@@ -32,9 +32,9 @@ const sections: LegalSection[] = [
       <ul>
         <li>Every page has one main heading and headings in order.</li>
         <li>A “Skip to content” link is the first thing a keyboard reaches.</li>
-        <li>Search, saving tasks, filters, file loading and downloads work from the keyboard, with a visible focus outline.</li>
+        <li>Search, saving tasks and filters work from the keyboard, with a visible focus outline.</li>
         <li>Form fields have labels, and results and errors are announced to screen readers.</li>
-        <li>Statuses such as “Try now” are written as text, not shown by colour alone.</li>
+        <li>The “In development” status is written as text, not shown by colour alone.</li>
         <li>Pages reflow for phones without sideways scrolling of the page.</li>
       </ul>
     ),
@@ -59,10 +59,9 @@ const sections: LegalSection[] = [
     id: "limits",
     heading: "Known limits",
     body: (
-      <ul>
-        <li>The Ad Leak Finder results table can be wide; on small screens the table scrolls sideways inside its own area.</li>
-        <li>Ad Leak Finder reads CSV files only, and its word lists are in English.</li>
-      </ul>
+      <p>
+        We don't know of specific problems yet. That is not the same as there being none.
+      </p>
     ),
   },
   {

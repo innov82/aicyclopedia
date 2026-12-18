@@ -84,11 +84,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Aicyclopedia — Come with a job. Leave with progress." },
+      { title: "Aicyclopedia — focused AI products for real-world jobs, in development" },
       {
         name: "description",
         content:
-          "Aicyclopedia builds, owns and operates focused AI products for real-world jobs in travel, money, home and business. One front door, each product labelled honestly for what works today.",
+          "Aicyclopedia builds, owns and operates focused AI products for real-world jobs in travel, money, home and business. One front door, a page per product. Every product is in development; none is released yet.",
       },
       { name: "author", content: "Aicyclopedia" },
       { property: "og:site_name", content: "Aicyclopedia" },

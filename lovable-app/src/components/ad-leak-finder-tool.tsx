@@ -1,4 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+// Ad Leak Finder tool UI. Kept for internal testing; NOT mounted on any public route while the
+// product is in development. The public page is the shared /workflows/$slug page.
+import { Link } from "@tanstack/react-router";
 import { Download, FileUp, FlaskConical, RotateCcw, ShieldCheck, TriangleAlert } from "lucide-react";
 import { useId, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 
@@ -23,29 +25,6 @@ import {
 } from "@/lib/ad-leak";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/workflows/ad-leak-finder")({
-  head: () => ({
-    meta: [
-      { title: "Ad Leak Finder — review a Google Ads Search terms CSV | Aicyclopedia" },
-      {
-        name: "description",
-        content:
-          "Load a Google Ads Search terms CSV and get a rules-based list of terms to review: job-seeking, free/template and DIY intent, and spend with no recorded conversions. Runs in your browser; nothing is uploaded.",
-      },
-      { property: "og:title", content: "Ad Leak Finder — Aicyclopedia" },
-      {
-        property: "og:description",
-        content:
-          "A working, rules-based reviewer for Google Ads search terms. Your file stays in your browser.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/workflows/ad-leak-finder" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/workflows/ad-leak-finder" }],
-  }),
-  component: AdLeakFinder,
-});
 
 const REASON_KINDS: readonly ReasonKind[] = ["job", "free", "diy", "no-conversions"];
 const PAGE_SIZE = 100;
@@ -58,7 +37,7 @@ interface Loaded {
   report: ParsedReport;
 }
 
-function AdLeakFinder() {
+export function AdLeakFinderTool() {
   const fileInputId = useId();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLElement>(null);
@@ -176,7 +155,7 @@ function AdLeakFinder() {
             <Link to="/workflows" search={{ category: "business" }} className="underline-offset-4 hover:underline">
               Business
             </Link>
-            <StatusBadge status="try-now" />
+            <StatusBadge status="in-development" />
           </>
         }
         title="Ad Leak Finder"
@@ -191,21 +170,21 @@ function AdLeakFinder() {
             What this version does and doesn't do
           </h2>
           <p className="flex gap-3">
-            <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-cobalt" />
+            <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
             <span>
               <strong>Your file stays in this browser.</strong> It is read on your device and is not
               uploaded or kept. Reload the page and it's gone.
             </span>
           </p>
           <p className="flex gap-3">
-            <FlaskConical aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-cobalt" />
+            <FlaskConical aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
             <span>
               <strong>Version 1 is rules-based.</strong> It applies fixed word lists and one spend
               rule. No AI model reads your data.
             </span>
           </p>
           <p className="flex gap-3">
-            <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-coral-deep" />
+            <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
             <span>
               <strong>It doesn't connect to Google Ads.</strong> It never adds negative keywords or
               changes your account. Every flag is a prompt for you to review.
@@ -215,7 +194,7 @@ function AdLeakFinder() {
 
         <section aria-labelledby="load" className="grid gap-10 pt-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
           <div className="min-w-0">
-            <p className="eyebrow text-coral-deep">Step 1</p>
+            <p className="eyebrow text-primary">Step 1</p>
             <h2 id="load" className="mt-2 text-3xl font-semibold">
               Load your Search terms report
             </h2>
@@ -228,10 +207,10 @@ function AdLeakFinder() {
               onDrop={onDrop}
               className={cn(
                 "mt-6 rounded-2xl border-2 border-dashed p-6 transition-colors sm:p-10",
-                dragging ? "border-cobalt bg-cobalt-soft" : "border-input bg-card",
+                dragging ? "border-primary bg-secondary" : "border-input bg-card",
               )}
             >
-              <FileUp aria-hidden="true" className="size-8 text-cobalt" />
+              <FileUp aria-hidden="true" className="size-8 text-primary" />
               <p className="mt-4 text-lg font-semibold">Drop a .csv file here, or choose one</p>
               <p className="mt-1 text-sm text-muted-foreground">
                 Up to {MAX_FILE_BYTES / 1024 / 1024} MB. The title and date lines at the top of a Google Ads export are
@@ -311,7 +290,7 @@ function AdLeakFinder() {
           >
             <div className="grid grid-cols-[minmax(0,1fr)] items-end gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
               <div className="min-w-0">
-                <p className="eyebrow text-coral-deep">Step 2</p>
+                <p className="eyebrow text-primary">Step 2</p>
                 <h2 id="review" className="mt-2 text-3xl font-semibold">
                   Review what was flagged
                 </h2>
@@ -331,24 +310,24 @@ function AdLeakFinder() {
             </div>
 
             {loaded.report.skippedRows > 0 && (
-              <p role="status" className="mt-4 rounded-xl bg-coral-soft p-4 text-sm">
+              <p role="status" className="mt-4 rounded-xl bg-secondary p-4 text-sm">
                 {loaded.report.skippedRows} {loaded.report.skippedRows === 1 ? "row was" : "rows were"} skipped because
                 the search term was blank or a number couldn't be read. They are not included below.
               </p>
             )}
 
             <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
-              <div className="ink-panel rounded-2xl p-6 sm:p-8">
-                <p className="eyebrow text-coral">Flagged for review — not confirmed waste</p>
+              <div className="border bg-secondary rounded-2xl p-6 sm:p-8">
+                <p className="eyebrow text-primary">Flagged for review — not confirmed waste</p>
                 <p className="mt-3 font-display text-5xl font-semibold tracking-tight sm:text-6xl" data-testid="flagged-spend">
                   {formatAmount(summary.flaggedSpend)}
                 </p>
-                <p className="mt-3 text-ink-muted">
+                <p className="mt-3 text-muted-foreground">
                   spent on {summary.flaggedTerms.toLocaleString("en-US")} flagged{" "}
                   {summary.flaggedTerms === 1 ? "term" : "terms"}, out of {formatAmount(summary.totalSpend)} total, in
                   your account's currency. Each term is counted once.
                 </p>
-                <p className="mt-4 border-t border-ink-border pt-4 text-sm text-ink-muted">
+                <p className="mt-4 border-t border-border pt-4 text-sm text-muted-foreground">
                   Some of these terms may be perfectly good. Conversions can be tracked late, offline or not at all,
                   and a word like “free” can be part of a real buyer's search. Treat this number as the size of the
                   pile to look through.
@@ -490,7 +469,7 @@ function AdLeakFinder() {
                                     aria-hidden="true"
                                     className={cn(
                                       "mt-1.5 size-2 shrink-0 rounded-full",
-                                      reason.kind === "no-conversions" ? "bg-cobalt" : "bg-coral",
+                                      reason.kind === "no-conversions" ? "bg-foreground" : "bg-primary",
                                     )}
                                   />
                                   {reason.detail}

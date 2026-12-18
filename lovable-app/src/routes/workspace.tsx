@@ -106,9 +106,9 @@ function Workspace() {
             </Button>
           </form>
 
-          <section aria-labelledby="storage" className="rounded-2xl bg-cobalt-soft p-6">
+          <section aria-labelledby="storage" className="rounded-2xl bg-secondary p-6">
             <h2 id="storage" className="flex items-center gap-2 text-lg font-semibold">
-              <HardDrive aria-hidden="true" className="size-5 text-cobalt" />
+              <HardDrive aria-hidden="true" className="size-5 text-primary" />
               Where this is stored
             </h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
@@ -163,12 +163,12 @@ function Workspace() {
             <div className="mt-6 rounded-2xl border border-dashed border-input p-6 sm:p-10">
               <p className="text-xl font-semibold">Nothing saved in this browser yet.</p>
               <p className="mt-2 text-muted-foreground">
-                Add a task on this page, or search for a job on the home page and choose “Save to
+                Add a task on this page, or search the products on the home page and choose “Save to
                 Workspace”.
               </p>
               <Link
                 to="/"
-                className="mt-5 inline-flex items-center gap-2 font-semibold text-cobalt underline-offset-4 hover:underline"
+                className="mt-5 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline"
               >
                 Describe a job <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
@@ -202,14 +202,14 @@ function SavedTaskItem({ task }: { task: SavedTask }) {
             <time dateTime={task.savedAt}>
               {saved.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })}
             </time>
-            {best ? ` · Closest workflow: ${best.workflow.name}` : " · No matching workflow yet"}
+            {best ? ` · Closest product in development: ${best.workflow.name}` : " · No matching product"}
           </p>
           <Link
             to="/"
             search={{ q: task.text }}
-            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cobalt underline-offset-4 hover:underline"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
           >
-            Search workflows for this <ArrowRight aria-hidden="true" className="size-4" />
+            Search products for this <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
         <Button

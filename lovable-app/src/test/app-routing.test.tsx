@@ -23,4 +23,10 @@ describe("App routing", () => {
       expect(router.matchRoutes(page.to).at(-1)?.routeId).toBe(page.to);
     }
   });
+
+  it("serves Ad Leak Finder through the shared in-development page, not a tool page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/workflows/ad-leak-finder").at(-1)?.routeId).toBe("/workflows/$slug");
+  });
 });

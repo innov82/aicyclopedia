@@ -13,9 +13,9 @@
 
 /*
  * Aicyclopedia design system.
- * Warm paper pages, deep ink panels, electric coral for action and cobalt for
- * links, focus and "in development". All colors are oklch tokens; components use
- * the semantic classes mapped in @theme inline, never raw color utilities.
+ * Bright product brand: off-white pages, near-black type, cool gray surfaces and a
+ * single saturated blue (--primary) for actions, links and focus. All colors are oklch
+ * tokens; components use the semantic classes mapped in @theme inline.
  */
 
 @theme inline {
@@ -50,18 +50,6 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --color-ink: var(--ink);
-  --color-ink-raised: var(--ink-raised);
-  --color-ink-foreground: var(--ink-foreground);
-  --color-ink-muted: var(--ink-muted);
-  --color-ink-border: var(--ink-border);
-  --color-coral: var(--coral);
-  --color-coral-deep: var(--coral-deep);
-  --color-coral-soft: var(--coral-soft);
-  --color-cobalt: var(--cobalt);
-  --color-cobalt-bright: var(--cobalt-bright);
-  --color-cobalt-soft: var(--cobalt-soft);
-  --color-cobalt-foreground: var(--cobalt-foreground);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -80,55 +68,40 @@
 :root {
   --radius: 0.75rem;
 
-  /* Paper */
-  --background: oklch(0.982 0.008 85);
-  --foreground: oklch(0.2 0.055 266);
-  --card: oklch(0.995 0.004 85);
+  --background: oklch(0.985 0.002 255);
+  --foreground: oklch(0.17 0.012 262);
+  --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --secondary: oklch(0.945 0.012 85);
+  --secondary: oklch(0.962 0.004 255);
   --secondary-foreground: var(--foreground);
-  --muted: oklch(0.955 0.01 85);
-  --muted-foreground: oklch(0.45 0.04 266);
-  --border: oklch(0.88 0.015 266);
-  --input: oklch(0.8 0.025 266);
+  --muted: oklch(0.962 0.004 255);
+  --muted-foreground: oklch(0.43 0.016 262);
+  --border: oklch(0.905 0.006 255);
+  --input: oklch(0.8 0.01 255);
 
-  /* Ink panels */
-  --ink: oklch(0.185 0.055 266);
-  --ink-raised: oklch(0.245 0.065 266);
-  --ink-foreground: oklch(0.975 0.008 85);
-  --ink-muted: oklch(0.78 0.035 266);
-  --ink-border: oklch(0.36 0.06 266);
-
-  /* Electric accents */
-  --coral: oklch(0.72 0.19 30);
-  --coral-deep: oklch(0.52 0.19 30);
-  --coral-soft: oklch(0.94 0.045 40);
-  --cobalt: oklch(0.47 0.23 264);
-  --cobalt-bright: oklch(0.72 0.15 258);
-  --cobalt-soft: oklch(0.94 0.035 262);
-  --cobalt-foreground: oklch(0.985 0.005 85);
-
-  --primary: var(--coral);
-  --primary-foreground: var(--ink);
-  --accent: var(--cobalt-soft);
+  /* The one accent */
+  --primary: oklch(0.5 0.23 263);
+  --primary-foreground: oklch(0.995 0 0);
+  --accent: oklch(0.95 0.025 263);
   --accent-foreground: var(--foreground);
   --destructive: oklch(0.5 0.2 25);
   --destructive-foreground: oklch(0.985 0.005 85);
-  --ring: var(--cobalt);
+  --ring: var(--primary);
 
-  --shadow-lift: 0 24px 60px -28px color-mix(in oklab, var(--ink) 55%, transparent);
+  --shadow-lift: 0 1px 2px color-mix(in oklab, var(--foreground) 6%, transparent),
+    0 12px 32px -16px color-mix(in oklab, var(--foreground) 18%, transparent);
 
-  --chart-1: var(--coral);
-  --chart-2: var(--cobalt);
+  --chart-1: var(--primary);
+  --chart-2: var(--muted-foreground);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: var(--background);
   --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--ink);
-  --sidebar-primary-foreground: var(--ink-foreground);
+  --sidebar-primary: var(--foreground);
+  --sidebar-primary-foreground: var(--background);
   --sidebar-accent: var(--accent);
   --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-border: var(--border);
@@ -201,20 +174,3 @@
   }
 }
 
-/* Ink panel with a faint cobalt/coral glow. */
-@utility ink-panel {
-  --ring: var(--cobalt-bright);
-  background-color: var(--color-ink);
-  color: var(--color-ink-foreground);
-  background-image:
-    radial-gradient(
-      60rem 30rem at 85% -10%,
-      color-mix(in oklab, var(--color-cobalt) 55%, transparent),
-      transparent 60%
-    ),
-    radial-gradient(
-      40rem 24rem at -5% 110%,
-      color-mix(in oklab, var(--color-coral) 26%, transparent),
-      transparent 60%
-    );
-}

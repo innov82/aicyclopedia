@@ -37,7 +37,7 @@ export function LegalPage({
               <h2 id={section.id} className="text-2xl font-semibold">
                 {section.heading}
               </h2>
-              <div className="max-w-2xl space-y-4 text-lg leading-relaxed [&_a]:font-semibold [&_a]:text-cobalt [&_a]:underline [&_a]:underline-offset-4 [&_li]:ml-5 [&_li]:list-disc [&_li]:pl-1 [&_ul]:space-y-2">
+              <div className="max-w-2xl space-y-4 text-lg leading-relaxed [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_li]:ml-5 [&_li]:list-disc [&_li]:pl-1 [&_ul]:space-y-2">
                 {section.body}
               </div>
             </section>

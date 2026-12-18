@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Ink band at the top of inner pages. */
+/** Light band at the top of inner pages. */
 export function PageIntro({
   eyebrow,
   title,
@@ -11,11 +11,11 @@ export function PageIntro({
   children?: ReactNode;
 }) {
   return (
-    <section className="ink-panel">
-      <div className="shell pb-14 pt-10 sm:pb-20 sm:pt-14">
-        <div className="eyebrow flex flex-wrap items-center gap-3 text-ink-muted">{eyebrow}</div>
+    <section className="border-b bg-secondary">
+      <div className="shell pb-12 pt-10 sm:pb-16 sm:pt-14">
+        <div className="eyebrow flex flex-wrap items-center gap-3 text-muted-foreground">{eyebrow}</div>
         <h1 className="mt-5 max-w-4xl text-4xl font-semibold sm:text-6xl">{title}</h1>
-        {children && <div className="mt-5 max-w-2xl text-lg text-ink-muted sm:text-xl">{children}</div>}
+        {children && <div className="mt-5 max-w-2xl text-lg text-muted-foreground sm:text-xl">{children}</div>}
       </div>
     </section>
   );

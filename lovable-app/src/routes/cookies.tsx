@@ -48,8 +48,7 @@ const sections: LegalSection[] = [
         </ul>
         <p>
           You can remove them from the <Link to="/workspace">Workspace</Link> page or by clearing
-          this site's data in your browser settings. Files loaded into Ad Leak Finder are not
-          stored at all.
+          this site's data in your browser settings.
         </p>
       </>
     ),

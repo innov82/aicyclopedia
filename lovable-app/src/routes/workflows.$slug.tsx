@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
-import { ArrowRight, BookmarkPlus, Clock } from "lucide-react";
+import { BookmarkPlus, Clock } from "lucide-react";
 
 import { PageIntro } from "@/components/page-intro";
 import { saveTaskWithToast } from "@/components/save-task";
@@ -10,8 +10,7 @@ import { STATUS_META, getCategory, getWorkflow } from "@/lib/workflows";
 export const Route = createFileRoute("/workflows/$slug")({
   loader: ({ params }) => {
     const workflow = getWorkflow(params.slug);
-    // The working workflow has its own page; this route is for the ones not built yet.
-    if (!workflow || workflow.status === "try-now") throw notFound();
+    if (!workflow) throw notFound();
     return { workflow };
   },
   head: ({ loaderData }) => {
@@ -19,7 +18,7 @@ export const Route = createFileRoute("/workflows/$slug")({
     if (!workflow) {
       return { meta: [{ title: "Workflow not found — Aicyclopedia" }, { name: "robots", content: "noindex" }] };
     }
-    const title = `${workflow.name} (coming soon) — Aicyclopedia`;
+    const title = `${workflow.name} (in development) — Aicyclopedia`;
     const description = `${workflow.job}. ${STATUS_META[workflow.status].label}: not available yet. See what it would produce.`;
     return {
       meta: [
@@ -43,11 +42,11 @@ function WorkflowNotFound() {
   const { slug } = Route.useParams();
   return (
     <div className="shell py-24">
-      <p className="eyebrow text-coral-deep">Not in the catalogue</p>
-      <h1 className="mt-3 text-4xl font-semibold">There's no workflow called “{slug}”.</h1>
+      <p className="eyebrow text-primary">Not in the catalogue</p>
+      <h1 className="mt-3 text-4xl font-semibold">There's no product called “{slug}”.</h1>
       <p className="mt-4 text-muted-foreground">It may have been renamed, or it never existed.</p>
       <Button asChild className="mt-8">
-        <Link to="/workflows">Browse all workflows</Link>
+        <Link to="/workflows">See all products</Link>
       </Button>
     </div>
   );
@@ -61,7 +60,7 @@ function WorkflowError({ error }: ErrorComponentProps) {
         {error instanceof Error ? error.message : "Something went wrong."}
       </p>
       <Button asChild className="mt-8">
-        <Link to="/workflows">Browse all workflows</Link>
+        <Link to="/workflows">See all products</Link>
       </Button>
     </div>
   );
@@ -70,7 +69,6 @@ function WorkflowError({ error }: ErrorComponentProps) {
 function WorkflowDetail() {
   const { workflow } = Route.useLoaderData();
   const category = getCategory(workflow.category);
-  const building = workflow.status === "in-development";
 
   return (
     <>
@@ -80,7 +78,7 @@ function WorkflowDetail() {
             <Link to="/workflows" search={{ category: category.id }} className="underline-offset-4 hover:underline">
               {category.name}
             </Link>
-            <StatusBadge status={workflow.status} className="border-ink-border bg-ink-raised text-ink-foreground" />
+            <StatusBadge status={workflow.status} />
           </>
         }
         title={workflow.name}
@@ -93,9 +91,9 @@ function WorkflowDetail() {
           <p className="text-xl leading-relaxed sm:text-2xl">{workflow.summary}</p>
 
           <section aria-labelledby="produces">
-            <p className="eyebrow text-coral-deep">The output</p>
+            <p className="eyebrow text-primary">The output</p>
             <h2 id="produces" className="mt-3 text-3xl font-semibold">
-              What it would produce
+              What it is planned to produce
             </h2>
             <ol className="mt-6">
               {workflow.produces.map((item, index) => (
@@ -114,7 +112,7 @@ function WorkflowDetail() {
               </h2>
               <ul className="mt-4 space-y-3 text-muted-foreground">
                 {workflow.inputs.map((item) => (
-                  <li key={item} className="border-l-2 border-cobalt pl-4">
+                  <li key={item} className="border-l-2 border-primary pl-4">
                     {item}
                   </li>
                 ))}
@@ -126,7 +124,7 @@ function WorkflowDetail() {
               </h2>
               <ul className="mt-4 space-y-3 text-muted-foreground">
                 {workflow.boundaries.map((item) => (
-                  <li key={item} className="border-l-2 border-coral pl-4">
+                  <li key={item} className="border-l-2 border-input pl-4">
                     {item}
                   </li>
                 ))}
@@ -135,12 +133,12 @@ function WorkflowDetail() {
           </div>
         </div>
 
-        <aside aria-labelledby="coming-soon" className="h-fit rounded-2xl border-2 border-dashed border-input p-6 sm:p-8 lg:sticky lg:top-8">
-          <p className="eyebrow flex items-center gap-2 text-coral-deep">
-            <Clock aria-hidden="true" className="size-3.5" /> Coming soon
+        <aside aria-labelledby="coming-soon" className="h-fit rounded-2xl border bg-card p-6 sm:p-8 lg:sticky lg:top-8">
+          <p className="eyebrow flex items-center gap-2 text-primary">
+            <Clock aria-hidden="true" className="size-3.5" /> In development
           </p>
           <h2 id="coming-soon" className="mt-3 text-2xl font-semibold">
-            {building ? "This workflow isn't ready to use." : "This is a concept, not a tool yet."}
+            This product isn't released and can't be used yet.
           </h2>
           <p className="mt-3 text-muted-foreground">
             There's nothing to run on this page, no waitlist, and no date we can promise. We can't
@@ -158,15 +156,6 @@ function WorkflowDetail() {
             <BookmarkPlus aria-hidden="true" />
             Save this job to Workspace
           </Button>
-          <div className="mt-6 border-t pt-6">
-            <p className="text-sm text-muted-foreground">Want something that works right now?</p>
-            <Link
-              to="/workflows/ad-leak-finder"
-              className="mt-2 inline-flex items-center gap-2 font-semibold text-cobalt underline-offset-4 hover:underline"
-            >
-              Try Ad Leak Finder <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
-          </div>
         </aside>
       </div>
     </>

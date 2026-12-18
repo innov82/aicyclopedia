@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 
 import { ContactNote, LegalPage, type LegalSection } from "@/components/legal-page";
 import { pageHead } from "@/lib/legal";
@@ -20,13 +20,13 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Aicyclopedia is free to use. There are no paid plans, no subscriptions, no checkout and
+          This site is free to use, and no product on it has been released. There are no paid plans, no subscriptions, no checkout and
           no way to enter payment details anywhere on this site. We have never charged a visitor,
           so there are no purchases to refund.
         </p>
         <p>
-          If someone asks you to pay for Aicyclopedia or for{" "}
-          <Link to="/workflows/ad-leak-finder">Ad Leak Finder</Link>, that request did not come
+          If someone asks you to pay for Aicyclopedia or for any product named on
+          this site, that request did not come
           from this site.
         </p>
       </>

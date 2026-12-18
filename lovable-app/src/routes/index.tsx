@@ -1,31 +1,27 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookmarkPlus, Search } from "lucide-react";
+import { ArrowRight, BookmarkPlus, Hammer, Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { z } from "zod";
 
 import { saveTaskWithToast } from "@/components/save-task";
-import { StatusLegend } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
-import { WorkflowRow } from "@/components/workflow-row";
+import { WorkflowList, WorkflowRow } from "@/components/workflow-row";
 import { CATEGORIES, EXAMPLE_TASKS, WORKFLOWS, hasSearchableWords, searchWorkflows } from "@/lib/workflows";
 
 const MAX_QUERY = 200;
+
+const TITLE = "Aicyclopedia — focused AI products for real-world jobs, in development";
+const DESCRIPTION =
+  "Aicyclopedia is building its own collection of focused AI products for travel, money, home and business jobs. Every product is in development; none is released yet. See what's planned.";
 
 export const Route = createFileRoute("/")({
   validateSearch: z.object({ q: z.string().optional() }),
   head: () => ({
     meta: [
-      { title: "Aicyclopedia — What do you need to get done?" },
-      {
-        name: "description",
-        content:
-          "Describe a real-world job and find the product Aicyclopedia has built for it. Travel, money, home and business — our own products, with honest labels for what works today.",
-      },
-      { property: "og:title", content: "Aicyclopedia — What do you need to get done?" },
-      {
-        property: "og:description",
-        content: "Come with a job. Leave with progress. Focused products built and run by Aicyclopedia, labelled honestly.",
-      },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -69,19 +65,27 @@ function Home() {
 
   return (
     <>
-      <section className="ink-panel">
+      <section className="border-b">
         <div className="shell pb-16 pt-12 sm:pb-24 sm:pt-20">
-          <p className="eyebrow text-coral">Come with a job. Leave with progress.</p>
-          <h1 className="mt-6 max-w-5xl text-5xl font-semibold leading-[0.98] sm:text-7xl lg:text-8xl">
-            <label htmlFor="task">What do you need to get done?</label>
+          <p className="eyebrow inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-primary">
+            <Hammer aria-hidden="true" className="size-3.5" strokeWidth={2.5} />
+            In development · nothing is released yet
+          </p>
+          <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[1.02] sm:text-6xl lg:text-7xl">
+            Focused AI products for real-world jobs.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-ink-muted sm:text-xl">
-            Bring a real-world job. Aicyclopedia points you to the focused product we've built for
-            it, and tells you plainly what works today.
+          <p className="mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
+            Aicyclopedia is building a collection of its own AI products, each made for one job in
+            travel, money, home or business. We own and operate every one of them. All{" "}
+            {WORKFLOWS.length} are still being built, so none can be used yet. This site shows what's
+            planned.
           </p>
 
-          <form onSubmit={onSubmit} role="search" className="mt-8 max-w-3xl">
-            <div className="flex items-center gap-2 rounded-2xl bg-card p-2 shadow-(--shadow-lift) focus-within:ring-3 focus-within:ring-cobalt-bright sm:p-3">
+          <form onSubmit={onSubmit} role="search" className="mt-10 max-w-3xl">
+            <label htmlFor="task" className="font-display text-xl font-semibold tracking-tight sm:text-2xl">
+              What do you need to get done?
+            </label>
+            <div className="mt-3 flex items-center gap-2 rounded-2xl border border-input bg-card p-2 shadow-(--shadow-lift) focus-within:border-primary focus-within:ring-3 focus-within:ring-ring/25 sm:p-3">
               <Search aria-hidden="true" className="ml-2 size-5 shrink-0 text-muted-foreground sm:ml-3 sm:size-6" />
               <input
                 id="task"
@@ -92,23 +96,23 @@ function Home() {
                 autoComplete="off"
                 maxLength={MAX_QUERY}
                 aria-describedby="task-hint"
-                className="min-w-0 flex-1 bg-transparent px-1 py-3 text-lg text-foreground outline-hidden placeholder:text-muted-foreground sm:text-2xl"
+                className="min-w-0 flex-1 bg-transparent px-1 py-3 text-lg text-foreground outline-hidden placeholder:text-muted-foreground sm:text-xl"
               />
-              <Button type="submit" size="lg" className="h-12 rounded-xl px-4 text-base font-semibold sm:h-14 sm:px-6">
-                <span className="hidden sm:inline">Find a workflow</span>
+              <Button type="submit" size="lg" className="h-12 rounded-xl px-4 text-base font-semibold sm:px-6">
+                <span className="hidden sm:inline">Search products</span>
                 <ArrowRight aria-hidden="true" />
-                <span className="sr-only sm:hidden">Find a workflow</span>
+                <span className="sr-only sm:hidden">Search products</span>
               </Button>
             </div>
-            <p id="task-hint" className="mt-4 text-sm text-ink-muted">
-              This matches your words against the workflows we own. It doesn't write answers or
-              send what you type anywhere.
+            <p id="task-hint" className="mt-3 text-sm text-muted-foreground">
+              This only matches your words against the descriptions of products we're building. It
+              doesn't complete tasks or write answers.
             </p>
           </form>
 
           <div className="mt-8">
-            <p className="eyebrow text-ink-muted" id="examples-label">
-              Try one
+            <p className="eyebrow text-muted-foreground" id="examples-label">
+              Example searches
             </p>
             <ul aria-labelledby="examples-label" className="mt-3 flex flex-wrap gap-2">
               {EXAMPLE_TASKS.map((example) => (
@@ -116,7 +120,7 @@ function Home() {
                   <button
                     type="button"
                     onClick={() => update(example)}
-                    className="cursor-pointer rounded-full border border-ink-border bg-ink-raised px-4 py-2 text-sm font-medium text-ink-foreground transition-colors hover:border-coral hover:text-coral"
+                    className="cursor-pointer rounded-full border border-input bg-card px-4 py-2 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
                   >
                     {example}
                   </button>
@@ -138,14 +142,14 @@ function Home() {
           <>
             <div className="grid grid-cols-[minmax(0,1fr)] items-end gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
               <div className="min-w-0">
-                <p className="eyebrow text-coral-deep">Your job</p>
+                <p className="eyebrow text-primary">Your search</p>
                 <h2 id="results-heading" className="mt-3 text-3xl font-semibold wrap-break-word sm:text-5xl">
                   “{trimmed}”
                 </h2>
                 <p role="status" className="mt-3 text-muted-foreground">
                   {results.length === 0
-                    ? "No Aicyclopedia workflow matches this yet."
-                    : `${results.length} ${results.length === 1 ? "workflow matches" : "workflows match"}, best fit first.`}
+                    ? "No product we're building matches this description."
+                    : `${results.length} ${results.length === 1 ? "product" : "products"} in development ${results.length === 1 ? "matches" : "match"} these words, closest first. None can be used yet.`}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -160,25 +164,26 @@ function Home() {
             </div>
 
             {results.length > 0 ? (
-              <ul className="mt-8">
-                {results.map((result) => (
-                  <WorkflowRow
-                    key={result.workflow.slug}
-                    workflow={result.workflow}
-                    headingLevel={3}
-                    showCategory
-                    matchedTerms={result.matchedTerms}
-                  />
-                ))}
-              </ul>
+              <div className="mt-8">
+                <WorkflowList>
+                  {results.map((result) => (
+                    <WorkflowRow
+                      key={result.workflow.slug}
+                      workflow={result.workflow}
+                      headingLevel={3}
+                      showCategory
+                      matchedTerms={result.matchedTerms}
+                    />
+                  ))}
+                </WorkflowList>
+              </div>
             ) : (
-              <div className="mt-8 rounded-2xl border border-dashed border-input p-6 sm:p-10">
-                <h3 className="text-2xl font-semibold">We haven't built for this job.</h3>
+              <div className="mt-8 rounded-2xl border bg-card p-6 sm:p-10">
+                <h3 className="text-2xl font-semibold">We aren't building for this job.</h3>
                 <p className="mt-3 max-w-2xl text-muted-foreground">
-                  Aicyclopedia only shows workflows it owns, and none of the {WORKFLOWS.length} in
-                  the catalogue fit these words. We won't invent an answer. You can keep the task
-                  in your Workspace (it stays in this browser), try different wording, or look
-                  through everything that exists.
+                  None of the {WORKFLOWS.length} products in development fit these words, and we
+                  won't invent an answer. You can keep the task in your Workspace (it stays in this
+                  browser), try different wording, or look through everything that's planned.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Button onClick={() => saveTaskWithToast(trimmed)}>
@@ -186,7 +191,7 @@ function Home() {
                     Save this task
                   </Button>
                   <Button variant="outline" asChild>
-                    <Link to="/workflows">Browse all workflows</Link>
+                    <Link to="/workflows">See all products</Link>
                   </Button>
                 </div>
               </div>
@@ -195,17 +200,17 @@ function Home() {
         ) : (
           <>
             <div className="max-w-3xl">
-              <p className="eyebrow text-coral-deep">The catalogue</p>
+              <p className="eyebrow text-primary">The products</p>
               <h2 id="results-heading" className="mt-3 text-3xl font-semibold sm:text-5xl">
-                Jobs we're building for
+                What we're building
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
                 {trimmed !== ""
                   ? "Keep typing — a couple more words about the job will narrow this down."
-                  : "Every product here is built, owned and operated by Aicyclopedia. This is not a directory of other companies' tools. One runs today. The others say plainly that they don't."}
+                  : "Every product here is owned and being built by Aicyclopedia. This is not a directory of other companies' tools. Each page says what the product is planned to produce and what it won't do."}
               </p>
             </div>
-            <div className="mt-12 space-y-14">
+            <div className="mt-12 space-y-12">
               {CATEGORIES.map((category, index) => {
                 const items = WORKFLOWS.filter((w) => w.category === category.id);
                 return (
@@ -221,11 +226,11 @@ function Home() {
                       </h3>
                       <p className="mt-2 text-muted-foreground">{category.blurb}</p>
                     </div>
-                    <ul>
+                    <WorkflowList>
                       {items.map((workflow) => (
                         <WorkflowRow key={workflow.slug} workflow={workflow} headingLevel={4} />
                       ))}
-                    </ul>
+                    </WorkflowList>
                   </section>
                 );
               })}
@@ -234,62 +239,54 @@ function Home() {
         )}
       </section>
 
-      <section aria-labelledby="status-heading" className="shell pt-20 sm:pt-28">
-        <div className="grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
-          <div>
-            <p className="eyebrow text-coral-deep">Honest labels</p>
-            <h2 id="status-heading" className="mt-3 text-3xl font-semibold">
-              What each status means
-            </h2>
-          </div>
-          <StatusLegend />
-        </div>
+      <section aria-labelledby="stand-heading" className="shell pt-20 sm:pt-28">
+        <p className="eyebrow text-primary">Where things stand</p>
+        <h2 id="stand-heading" className="mt-3 text-3xl font-semibold sm:text-4xl">
+          An honest picture of today
+        </h2>
+        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          <li className="rounded-2xl border bg-card p-6 sm:p-7">
+            <h3 className="text-xl font-semibold">Our own products</h3>
+            <p className="mt-3 text-muted-foreground">
+              Aicyclopedia builds, owns and operates everything listed here. Nothing is a listing,
+              referral or resale of someone else's tool.
+            </p>
+          </li>
+          <li className="rounded-2xl border bg-card p-6 sm:p-7">
+            <h3 className="text-xl font-semibold">All in development</h3>
+            <p className="mt-3 text-muted-foreground">
+              No product is released. There is nothing to run, no accounts, no pricing and no
+              release date we can promise.
+            </p>
+          </li>
+          <li className="rounded-2xl border bg-card p-6 sm:p-7">
+            <h3 className="text-xl font-semibold">One front door</h3>
+            <p className="mt-3 text-muted-foreground">
+              Aicyclopedia is where you start. Each product has its own page describing the job it
+              is being built for.
+            </p>
+          </li>
+        </ul>
       </section>
 
-      <section aria-labelledby="today-heading" className="shell pt-20 sm:pt-28">
-        <div className="ink-panel overflow-hidden rounded-3xl p-7 sm:p-12 lg:p-16">
-          <p className="eyebrow text-coral">Working today</p>
-          <h2 id="today-heading" className="mt-4 max-w-3xl text-4xl font-semibold sm:text-6xl">
-            Ad Leak Finder
-          </h2>
-          <p className="mt-5 max-w-2xl text-lg text-ink-muted">
-            Load a Google Ads Search terms CSV and get a list of terms worth a second look, with the
-            reason for each. Rules-based, runs in your browser, changes nothing in your account.
-          </p>
-          <ul className="mt-8 grid gap-x-10 gap-y-3 text-ink-foreground sm:grid-cols-2">
-            <li className="border-t border-ink-border pt-3">Your file is read in this browser and never uploaded</li>
-            <li className="border-t border-ink-border pt-3">Flagged spend is shown as “for review”, not confirmed waste</li>
-            <li className="border-t border-ink-border pt-3">Sample data included if you don't have an export handy</li>
-            <li className="border-t border-ink-border pt-3">Download the review list as a CSV</li>
-          </ul>
-          <Button asChild size="lg" className="mt-10 h-12 rounded-xl px-6 text-base font-semibold">
-            <Link to="/workflows/ad-leak-finder">
-              Open Ad Leak Finder
-              <ArrowRight aria-hidden="true" />
-            </Link>
-          </Button>
-        </div>
-      </section>
-
-      <section className="shell grid gap-12 pt-20 sm:pt-28 md:grid-cols-2">
-        <div className="border-t pt-6">
-          <h2 className="text-2xl font-semibold">Keep your jobs in one place</h2>
+      <section className="shell grid gap-4 pt-20 sm:pt-28 md:grid-cols-2">
+        <div className="rounded-2xl bg-secondary p-6 sm:p-8">
+          <h2 className="text-2xl font-semibold">Keep a note of your jobs</h2>
           <p className="mt-3 text-muted-foreground">
-            The Workspace saves the tasks you type in this browser so you can come back to them. No
+            The Workspace is a simple list that saves the tasks you type in this browser. No
             account, no sync, and you can delete everything in one click.
           </p>
-          <Link to="/workspace" className="mt-4 inline-flex items-center gap-2 font-semibold text-cobalt underline-offset-4 hover:underline">
+          <Link to="/workspace" className="mt-4 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
             Open your Workspace <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
-        <div className="border-t pt-6">
-          <h2 className="text-2xl font-semibold">One front door, our own products</h2>
+        <div className="rounded-2xl bg-secondary p-6 sm:p-8">
+          <h2 className="text-2xl font-semibold">Why we're building this</h2>
           <p className="mt-3 text-muted-foreground">
-            Aicyclopedia is the front door to focused products we build, own and operate ourselves,
-            each with its own page. We add capabilities when a real task has been completed with
-            them, not before.
+            Most jobs people bring to AI are tasks with paperwork, numbers and a next step. We're
+            building one focused product per job, and we'll release each only when it does that job.
           </p>
-          <Link to="/about" className="mt-4 inline-flex items-center gap-2 font-semibold text-cobalt underline-offset-4 hover:underline">
+          <Link to="/about" className="mt-4 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
             Read about Aicyclopedia <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>

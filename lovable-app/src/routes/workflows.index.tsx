@@ -2,25 +2,24 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { PageIntro } from "@/components/page-intro";
-import { StatusLegend } from "@/components/status-badge";
-import { WorkflowRow } from "@/components/workflow-row";
-import { CATEGORIES, WORKFLOWS, isCategoryId } from "@/lib/workflows";
+import { WorkflowList, WorkflowRow } from "@/components/workflow-row";
+import { CATEGORIES, STATUS_META, WORKFLOWS, isCategoryId } from "@/lib/workflows";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/workflows/")({
   validateSearch: z.object({ category: z.string().optional() }),
   head: () => ({
     meta: [
-      { title: "Browse workflows — Aicyclopedia" },
+      { title: "Products in development — Aicyclopedia" },
       {
         name: "description",
         content:
-          "Every Aicyclopedia workflow by category — Travel & points, Money & taxes, Home & property, Business — with its real status: Try now, In development or Explore.",
+          "Every product Aicyclopedia is building, by category: Travel & points, Money & taxes, Home & property, Business. All are in development; none is released yet.",
       },
-      { property: "og:title", content: "Browse workflows — Aicyclopedia" },
+      { property: "og:title", content: "Products in development — Aicyclopedia" },
       {
         property: "og:description",
-        content: "Aicyclopedia's own workflows, by category, with honest availability.",
+        content: "The products Aicyclopedia is building, by category. All in development.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/workflows" },
@@ -31,20 +30,20 @@ export const Route = createFileRoute("/workflows/")({
   component: Workflows,
 });
 
-const chip =
-  "rounded-full border px-4 py-2 text-sm font-medium transition-colors aria-[current=true]:border-foreground aria-[current=true]:bg-foreground aria-[current=true]:text-background";
+const chip = "rounded-full border px-4 py-2 text-sm font-medium transition-colors";
+const chipOn = "border-primary bg-primary text-primary-foreground";
+const chipOff = "border-input bg-card hover:border-primary hover:text-primary";
 
 function Workflows() {
   const { category } = Route.useSearch();
   const active = isCategoryId(category) ? category : null;
   const categories = active ? CATEGORIES.filter((c) => c.id === active) : CATEGORIES;
-  const liveCount = WORKFLOWS.filter((w) => w.status === "try-now").length;
 
   return (
     <>
-      <PageIntro eyebrow="The catalogue" title="Browse workflows">
-        {WORKFLOWS.length} products, all built, owned and operated by Aicyclopedia. {liveCount} works today; the rest
-        tell you exactly where they stand.
+      <PageIntro eyebrow="The catalogue" title="Products in development">
+        {WORKFLOWS.length} products, all owned and being built by Aicyclopedia. None is released yet: each page
+        says what the product is planned to produce and what it won't do.
       </PageIntro>
 
       <div className="shell pt-10 sm:pt-14">
@@ -52,7 +51,7 @@ function Workflows() {
           <Link
             to="/workflows"
             aria-current={active === null ? "true" : undefined}
-            className={cn(chip, "border-input hover:border-foreground")}
+            className={cn(chip, active === null ? chipOn : chipOff)}
           >
             All
           </Link>
@@ -62,7 +61,7 @@ function Workflows() {
               to="/workflows"
               search={{ category: c.id }}
               aria-current={active === c.id ? "true" : undefined}
-              className={cn(chip, "border-input hover:border-foreground")}
+              className={cn(chip, active === c.id ? chipOn : chipOff)}
             >
               {c.name}
             </Link>
@@ -70,7 +69,7 @@ function Workflows() {
         </nav>
 
         <div className="mt-12 space-y-14">
-          {categories.map((c, index) => {
+          {categories.map((c) => {
             const items = WORKFLOWS.filter((w) => w.category === c.id);
             return (
               <section
@@ -87,11 +86,11 @@ function Workflows() {
                   </h2>
                   <p className="mt-2 text-muted-foreground">{c.blurb}</p>
                 </div>
-                <ul>
+                <WorkflowList>
                   {items.map((workflow) => (
                     <WorkflowRow key={workflow.slug} workflow={workflow} headingLevel={3} />
                   ))}
-                </ul>
+                </WorkflowList>
               </section>
             );
           })}
@@ -99,9 +98,9 @@ function Workflows() {
 
         <section aria-labelledby="legend-heading" className="mt-20">
           <h2 id="legend-heading" className="text-2xl font-semibold">
-            What each status means
+            What “In development” means
           </h2>
-          <StatusLegend className="mt-6" />
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{STATUS_META["in-development"].meaning}</p>
         </section>
       </div>
     </>

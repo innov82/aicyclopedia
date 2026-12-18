@@ -9,19 +9,13 @@ export function SiteFooter() {
         <div>
           <p className="font-display text-2xl font-semibold tracking-tight">Aicyclopedia</p>
           <p className="mt-2 max-w-md text-muted-foreground">
-            Come with a job. Leave with progress. Every product here is built, owned and operated
-            by Aicyclopedia. One works today; everything else is labelled for what it is.
+            Focused AI products for real-world jobs, built, owned and operated by Aicyclopedia.
+            Every product is in development. None is released yet.
           </p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium md:justify-end">
           <Link to="/workflows" className="underline-offset-4 hover:underline">
-            Browse workflows
-          </Link>
-          <Link
-            to="/workflows/ad-leak-finder"
-            className="underline-offset-4 hover:underline"
-          >
-            Ad Leak Finder
+            Products in development
           </Link>
           <Link to="/workspace" className="underline-offset-4 hover:underline">
             Workspace

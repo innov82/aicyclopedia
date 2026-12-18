@@ -3,14 +3,14 @@ import { Link } from "@tanstack/react-router";
 import { LogoMark } from "@/components/logo";
 
 const navLink =
-  "rounded-full px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:text-ink-foreground data-[status=active]:bg-ink-raised data-[status=active]:text-ink-foreground";
+  "rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-foreground";
 
 export function SiteHeader() {
   return (
-    <header className="bg-ink text-ink-foreground [--ring:var(--cobalt-bright)]">
+    <header className="border-b bg-background">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-coral focus:px-4 focus:py-2 focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
       >
         Skip to content
       </a>
@@ -21,7 +21,7 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Main" className="-mx-3 flex items-center gap-1 sm:mx-0">
           <Link to="/workflows" className={navLink}>
-            Workflows
+            Products
           </Link>
           <Link to="/workspace" className={navLink}>
             Workspace

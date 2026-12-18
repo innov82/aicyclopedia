@@ -19,7 +19,6 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorkspaceRouteImport } from './routes/workspace'
 import { Route as WorkflowsIndexRouteImport } from './routes/workflows.index'
 import { Route as WorkflowsSlugRouteImport } from './routes/workflows.$slug'
-import { Route as WorkflowsAdLeakFinderRouteImport } from './routes/workflows.ad-leak-finder'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -71,11 +70,6 @@ const WorkflowsSlugRoute = WorkflowsSlugRouteImport.update({
   path: '/workflows/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkflowsAdLeakFinderRoute = WorkflowsAdLeakFinderRouteImport.update({
-  id: '/workflows/ad-leak-finder',
-  path: '/workflows/ad-leak-finder',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -87,7 +81,6 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/workspace': typeof WorkspaceRoute
   '/workflows/$slug': typeof WorkflowsSlugRoute
-  '/workflows/ad-leak-finder': typeof WorkflowsAdLeakFinderRoute
   '/workflows/': typeof WorkflowsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -100,7 +93,6 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/workspace': typeof WorkspaceRoute
   '/workflows/$slug': typeof WorkflowsSlugRoute
-  '/workflows/ad-leak-finder': typeof WorkflowsAdLeakFinderRoute
   '/workflows': typeof WorkflowsIndexRoute
 }
 export interface FileRoutesById {
@@ -114,7 +106,6 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/workspace': typeof WorkspaceRoute
   '/workflows/$slug': typeof WorkflowsSlugRoute
-  '/workflows/ad-leak-finder': typeof WorkflowsAdLeakFinderRoute
   '/workflows/': typeof WorkflowsIndexRoute
 }
 export interface FileRouteTypes {
@@ -129,7 +120,6 @@ export interface FileRouteTypes {
     | '/terms'
     | '/workspace'
     | '/workflows/$slug'
-    | '/workflows/ad-leak-finder'
     | '/workflows/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -142,7 +132,6 @@ export interface FileRouteTypes {
     | '/terms'
     | '/workspace'
     | '/workflows/$slug'
-    | '/workflows/ad-leak-finder'
     | '/workflows'
   id:
     | '__root__'
@@ -155,7 +144,6 @@ export interface FileRouteTypes {
     | '/terms'
     | '/workspace'
     | '/workflows/$slug'
-    | '/workflows/ad-leak-finder'
     | '/workflows/'
   fileRoutesById: FileRoutesById
 }
@@ -169,7 +157,6 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   WorkspaceRoute: typeof WorkspaceRoute
   WorkflowsSlugRoute: typeof WorkflowsSlugRoute
-  WorkflowsAdLeakFinderRoute: typeof WorkflowsAdLeakFinderRoute
   WorkflowsIndexRoute: typeof WorkflowsIndexRoute
 }
 
@@ -245,13 +232,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkflowsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/workflows/ad-leak-finder': {
-      id: '/workflows/ad-leak-finder'
-      path: '/workflows/ad-leak-finder'
-      fullPath: '/workflows/ad-leak-finder'
-      preLoaderRoute: typeof WorkflowsAdLeakFinderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -265,7 +245,6 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   WorkspaceRoute: WorkspaceRoute,
   WorkflowsSlugRoute: WorkflowsSlugRoute,
-  WorkflowsAdLeakFinderRoute: WorkflowsAdLeakFinderRoute,
   WorkflowsIndexRoute: WorkflowsIndexRoute,
 }
 export const routeTree = rootRouteImport

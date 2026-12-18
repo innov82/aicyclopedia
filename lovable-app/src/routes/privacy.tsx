@@ -8,7 +8,7 @@ export const Route = createFileRoute("/privacy")({
     pageHead(
       "/privacy",
       "Privacy — Aicyclopedia",
-      "What Aicyclopedia does and doesn't collect: saved tasks and CSV files stay in your browser, there are no accounts, and visit statistics use no cookies.",
+      "What Aicyclopedia does and doesn't collect: saved tasks stay in your browser, there are no accounts, and visit statistics use no cookies.",
     ),
   component: Privacy,
 });
@@ -31,7 +31,6 @@ const sections: LegalSection[] = [
       <ul>
         <li>There are no accounts. We don't ask for your name, email or payment details.</li>
         <li>Tasks you save are stored in your own browser, not on our servers.</li>
-        <li>Files you load into Ad Leak Finder are read in your browser and are never uploaded.</li>
         <li>We count visits without cookies and without identifying you.</li>
       </ul>
     ),
@@ -49,13 +48,7 @@ const sections: LegalSection[] = [
           removes it too.
         </p>
         <p>
-          <strong>Search terms CSV files.</strong> <Link to="/workflows/ad-leak-finder">Ad Leak Finder</Link>{" "}
-          reads the file you choose inside your browser's memory. The file and its contents are not
-          uploaded, and they are gone when you reset the tool, reload or close the page. The review
-          list you download is created on your device.
-        </p>
-        <p>
-          <strong>What you type in the task search.</strong> It is matched against our catalogue in
+          <strong>What you type in the search.</strong> It is matched against our product descriptions in
           your browser. The words also appear in the page address so you can go back to or share a
           search.
         </p>
@@ -137,7 +130,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Because your saved tasks and files live on your device, you control them directly: delete
+          Because your saved tasks live on your device, you control them directly: delete
           them in the Workspace or clear this site's data in your browser. We hold no account, name
           or email address for you to look up, correct or delete.
         </p>

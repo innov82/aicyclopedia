@@ -1,7 +1,8 @@
-// The catalogue of Aicyclopedia-owned workflows and the search that ranks them.
+// The catalogue of Aicyclopedia-owned products (all in development) and the search that ranks them.
 // Search only matches a visitor's words against this catalogue. It never generates answers.
 
-export type WorkflowStatus = "try-now" | "in-development" | "explore";
+/** Nothing is released yet, so there is one status. Add others only when a product really changes state. */
+export type WorkflowStatus = "in-development";
 export type CategoryId = "travel" | "money" | "home" | "business";
 
 export interface Category {
@@ -39,20 +40,10 @@ export const STATUS_META: Record<
   WorkflowStatus,
   { label: string; meaning: string; action: string }
 > = {
-  "try-now": {
-    label: "Try now",
-    meaning: "Built and working on this site today.",
-    action: "Open workflow",
-  },
   "in-development": {
     label: "In development",
-    meaning: "Being built. Nothing to run yet — read what it will produce.",
+    meaning: "Being built. It can't be used yet; its page describes what it is planned to produce.",
     action: "See what's planned",
-  },
-  explore: {
-    label: "Explore",
-    meaning: "A concept we're shaping. Read the idea; there's nothing to run.",
-    action: "Read the concept",
   },
 };
 
@@ -61,10 +52,10 @@ export const WORKFLOWS: readonly Workflow[] = [
     slug: "ad-leak-finder",
     name: "Ad Leak Finder",
     category: "business",
-    status: "try-now",
+    status: "in-development",
     job: "Find search terms that may be wasting ad spend",
     summary:
-      "Load a Google Ads Search terms CSV and get a review list of terms that look like job-seeking, free/template or DIY intent, or that spent past your threshold with no recorded conversions.",
+      "A rules-based reviewer for a Google Ads Search terms CSV. It is planned to list terms that look like job-seeking, free/template or DIY intent, or that spent past your threshold with no recorded conversions, for a person to review.",
     inputs: ["A Search terms report exported from Google Ads as CSV", "Your cost-per-conversion review threshold"],
     produces: [
       "A list of search terms flagged for human review, each with the reason it was flagged",
@@ -134,7 +125,7 @@ export const WORKFLOWS: readonly Workflow[] = [
     slug: "permit-help",
     name: "Permit Help",
     category: "home",
-    status: "explore",
+    status: "in-development",
     job: "Work out whether your project needs a permit",
     summary:
       "A city-specific permit preflight: describe the project and where it is, and get the questions to answer and the documents to gather before you contact the permit office.",
@@ -158,7 +149,7 @@ export const WORKFLOWS: readonly Workflow[] = [
     slug: "bill-dispute-helper",
     name: "Bill Dispute Helper",
     category: "money",
-    status: "explore",
+    status: "in-development",
     job: "Push back on a bill that looks wrong",
     summary:
       "Turn a confusing bill into a clear dispute: what looks off, what to ask for, and a letter and call script you send yourself.",
@@ -182,7 +173,7 @@ export const WORKFLOWS: readonly Workflow[] = [
     slug: "quote-check",
     name: "Quote Check",
     category: "home",
-    status: "explore",
+    status: "in-development",
     job: "Compare contractor quotes line by line",
     summary:
       "Put two or three contractor quotes side by side on the same terms, so you can see what each one includes, leaves out, or words vaguely.",
@@ -338,8 +329,6 @@ export interface SearchResult {
   matchedTerms: string[];
 }
 
-const STATUS_ORDER: Record<WorkflowStatus, number> = { "try-now": 0, "in-development": 1, explore: 2 };
-
 /** True when the text contains at least one word the search can use. */
 export function hasSearchableWords(query: string): boolean {
   return words(query).some((w) => w.length >= 2 && !STOP_WORDS.has(w));
@@ -378,7 +367,6 @@ export function searchWorkflows(query: string): SearchResult[] {
   return results.sort(
     (a, b) =>
       b.score - a.score ||
-      STATUS_ORDER[a.workflow.status] - STATUS_ORDER[b.workflow.status] ||
       a.workflow.name.localeCompare(b.workflow.name),
   );
 }

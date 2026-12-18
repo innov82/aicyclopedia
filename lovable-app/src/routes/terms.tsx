@@ -8,7 +8,7 @@ export const Route = createFileRoute("/terms")({
     pageHead(
       "/terms",
       "Terms of use — Aicyclopedia",
-      "The terms for using Aicyclopedia: a free site with one working tool, no accounts or payments, and results that are for your own review, not professional advice.",
+      "The terms for using Aicyclopedia: a free preview site with no released products, no accounts and no payments. Nothing on it is professional advice.",
     ),
   component: Terms,
 });
@@ -30,12 +30,13 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          The site is free. It has no accounts and takes no payments. Today it offers a task
-          search over our own catalogue, a Workspace that saves tasks in your browser, and one
-          working product, <Link to="/workflows/ad-leak-finder">Ad Leak Finder</Link>.
+          The site is free. It has no accounts and takes no payments. Today it offers a
+          search over the descriptions of the products we are building, and a Workspace that saves
+          tasks in your browser. The search only matches words; it does not complete tasks.
         </p>
         <p>
-          Products labelled “In development” or “Explore” are not available. Their pages describe
+          No product has been released. Every product is labelled “In development” and cannot be
+          used yet. Their pages describe
           plans, which may change or never be released. Nothing on them is a promise of a future
           feature or date.
         </p>
@@ -51,10 +52,8 @@ const sections: LegalSection[] = [
           Nothing on this site is tax, legal, financial, advertising or other professional advice.
         </p>
         <p>
-          Ad Leak Finder applies fixed rules to the file you load. It flags search terms for you
-          to review; it does not confirm that any spend was wasted, and it changes nothing in your
-          Google Ads account. What you do with the results is your decision and your
-          responsibility. Check them against your own records before acting.
+          Product pages describe what we plan to build. They are not instructions or
+          recommendations for your situation.
         </p>
       </>
     ),
@@ -64,7 +63,6 @@ const sections: LegalSection[] = [
     heading: "Using the site fairly",
     body: (
       <ul>
-        <li>Only load files you have the right to use.</li>
         <li>Don't try to break, overload or gain unauthorised access to the site.</li>
         <li>Don't use the site to break the law.</li>
       </ul>
@@ -76,12 +74,12 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Files you load and tasks you save stay on your device and remain yours. See{" "}
+          Tasks you save stay on your device and remain yours. See{" "}
           <Link to="/privacy">Privacy</Link>.
         </p>
         <p>
           The Aicyclopedia name, the product names, the design and the text on this site belong to
-          Aicyclopedia. You may use the site and the files it produces for your own purposes; please
+          Aicyclopedia. You may use the site for your own purposes; please
           don't copy the site itself or present it as your own.
         </p>
         <p>
@@ -133,7 +131,7 @@ function Terms() {
   return (
     <LegalPage
       title="Terms of use"
-      intro="Plain terms for a free site with one working tool, no accounts and no payments."
+      intro="Plain terms for a free preview site with no released products, no accounts and no payments."
       sections={sections}
     />
   );
