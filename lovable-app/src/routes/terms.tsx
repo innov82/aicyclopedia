@@ -8,7 +8,7 @@ export const Route = createFileRoute("/terms")({
     pageHead(
       "/terms",
       "Terms of use — Aicyclopedia",
-      "The terms for using Aicyclopedia: a free preview site with no released products, no accounts and no payments. Nothing on it is professional advice.",
+      "The terms for using Aicyclopedia: a free site with products in development, no accounts and no payments. Nothing on it is professional advice.",
     ),
   component: Terms,
 });
@@ -30,15 +30,17 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          The site is free. It has no accounts and takes no payments. Today it offers a
-          search over the descriptions of the products we are building, and a Workspace that saves
-          tasks in your browser. The search only matches words; it does not complete tasks.
+          The site is free. It has no accounts and takes no payments. It offers a search over
+          the descriptions of the products we are building, hands-on previews on some product
+          pages, and a Workspace that saves tasks in your browser. The search only matches words;
+          it is not a live AI answer.
         </p>
         <p>
-          No product has been released. Every product is labelled “In development” and cannot be
-          used yet. Their pages describe
-          plans, which may change or never be released. Nothing on them is a promise of a future
-          feature or date.
+          Every product is labelled “In development” and has not been released. A preview is an
+          early piece of a product, built from fixed rules and templates rather than an AI model.
+          What you type into a preview stays in your browser and is not sent to us. Check anything
+          a preview produces before you rely on it or send it to anyone. Product pages describe
+          plans, which may change. Nothing on them is a promise of a future feature or date.
         </p>
       </>
     ),
@@ -52,8 +54,9 @@ const sections: LegalSection[] = [
           Nothing on this site is tax, legal, financial, advertising or other professional advice.
         </p>
         <p>
-          Product pages describe what we plan to build. They are not instructions or
-          recommendations for your situation.
+          Product pages and previews are not instructions or recommendations for your situation.
+          Preview outputs, such as letters, checklists and comparisons, are general templates
+          filled with what you typed. They are not legal, tax, financial or permitting advice.
         </p>
       </>
     ),
@@ -131,7 +134,7 @@ function Terms() {
   return (
     <LegalPage
       title="Terms of use"
-      intro="Plain terms for a free preview site with no released products, no accounts and no payments."
+      intro="Plain terms for a free site with products in development, no accounts and no payments."
       sections={sections}
     />
   );

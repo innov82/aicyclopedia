@@ -11,7 +11,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Aicyclopedia builds, owns and operates a portfolio of focused AI products. Here is the vision, where things stand (everything is in development) and how products will be released.",
+          "Aicyclopedia builds, owns and runs a family of focused AI products, each made for one real-world job. The vision, where things stand and how products are released.",
       },
       { property: "og:title", content: "About Aicyclopedia" },
       {
@@ -32,8 +32,7 @@ function About() {
   return (
     <>
       <PageIntro eyebrow="About" title="One front door to products we build ourselves.">
-        Aicyclopedia is building focused AI products for real-world jobs. All of them are in
-        development; none is released yet.
+        Aicyclopedia is one home for focused AI products, each made for a single real-world job.
       </PageIntro>
 
       <div className="shell space-y-20 pt-14 sm:pt-20">
@@ -67,14 +66,19 @@ function About() {
           </h2>
           <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
             <p>
-              No product has been released. All {WORKFLOWS.length} —{" "}
-              {WORKFLOWS.map((w) => w.name).join(", ")} — are in development. Their pages describe
-              what they are planned to produce and what they won't do, and nothing on them can be
-              run.
+              All {WORKFLOWS.length} products, {WORKFLOWS.map((w) => w.name).join(", ")}, are in
+              development. Each page shows the job, an example, what you bring, what you get and
+              how it works.
             </p>
             <p>
-              The search on the home page only matches your words against those product
-              descriptions. It doesn't complete tasks or write answers.
+              {WORKFLOWS.filter((w) => w.preview !== null).length} of them have a hands-on preview
+              on their page: an early piece of the product built from fixed rules and templates
+              rather than an AI model. It runs in your browser, and what you type isn't sent
+              anywhere or saved.
+            </p>
+            <p>
+              The search on the home page matches your words to our product descriptions. It
+              isn't a live AI answer.
             </p>
             <p>
               The Workspace is a simple list that stores your saved tasks in your own browser.
@@ -90,8 +94,8 @@ function About() {
           </h2>
           <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
             <p>
-              A product will be released when someone can bring the job and leave with something
-              they can use, and not before. Capabilities will then be expanded based on real task
+              A product is released when someone can bring the job and leave with something they
+              can use. Capabilities will then be expanded based on real task
               completion and feedback. We don't have release dates to share.
             </p>
             <p className="text-muted-foreground">

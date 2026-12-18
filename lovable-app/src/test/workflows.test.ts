@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { EXAMPLE_TASKS, WORKFLOWS, searchWorkflows } from "@/lib/workflows";
+import { PREVIEWS } from "@/components/previews";
+import { EXAMPLE_TASKS, WORKFLOWS, searchWorkflows, workflowAction } from "@/lib/workflows";
 
 const top = (query: string) => searchWorkflows(query)[0]?.workflow.slug;
 
@@ -20,6 +21,18 @@ describe("task search", () => {
     expect(searchWorkflows("write a wedding speech")).toEqual([]);
     expect(searchWorkflows("   ")).toEqual([]);
     expect(searchWorkflows("help me with the")).toEqual([]);
+  });
+
+  it("has a preview screen for exactly the products the catalogue says have one", () => {
+    const withPreview = WORKFLOWS.filter((w) => w.preview !== null).map((w) => w.slug).sort();
+    expect(withPreview).toEqual(Object.keys(PREVIEWS).sort());
+    expect(withPreview).toContain("quote-check");
+    expect(withPreview).toContain("bill-dispute-helper");
+    // Ad Leak Finder's tool stays off its public page.
+    expect(withPreview).not.toContain("ad-leak-finder");
+    expect(WORKFLOWS.map((w) => workflowAction(w))).toEqual(
+      WORKFLOWS.map((w) => (w.preview ? "Try the preview" : "See the plan")),
+    );
   });
 
   it("marks every product, Ad Leak Finder included, as in development", () => {

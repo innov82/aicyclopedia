@@ -3,9 +3,10 @@ import { ArrowRight, BookmarkPlus, Hammer, Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { z } from "zod";
 
+import { BeforeAfter } from "@/components/before-after";
 import { saveTaskWithToast } from "@/components/save-task";
 import { Button } from "@/components/ui/button";
-import { WorkflowList, WorkflowRow } from "@/components/workflow-row";
+import { PreviewTag, WorkflowList, WorkflowRow } from "@/components/workflow-row";
 import {
   CATEGORIES,
   EXAMPLE_TASKS,
@@ -16,9 +17,9 @@ import {
 
 const MAX_QUERY = 200;
 
-const TITLE = "Aicyclopedia — find the AI product being built for your job";
+const TITLE = "Aicyclopedia — focused AI products for real-world jobs";
 const DESCRIPTION =
-  "Describe a real-world job and explore six focused AI products Aicyclopedia owns and is building for travel, money, home and business. All are in development.";
+  "One home for focused AI products that Aicyclopedia builds and runs, each made for one real-world job in travel, money, home or business. In development, with hands-on previews.";
 
 export const Route = createFileRoute("/")({
   validateSearch: z.object({ q: z.string().optional() }),
@@ -63,6 +64,8 @@ function Home() {
   const searching = hasSearchableWords(trimmed);
   const results = useMemo(() => (searching ? searchWorkflows(trimmed) : []), [searching, trimmed]);
 
+  const previewCount = WORKFLOWS.filter((w) => w.preview !== null).length;
+
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
     resultsRef.current?.focus();
@@ -73,24 +76,22 @@ function Home() {
     <>
       <section className="border-b">
         <div className="shell pb-12 pt-8 sm:pb-20 sm:pt-16">
-          <p className="eyebrow inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-primary">
-            <Hammer aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={2.5} />
-            {WORKFLOWS.length} owned products · all in development
-          </p>
-          <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-[1.04] sm:text-6xl lg:text-7xl">
-            What do you need to get done?
+          <p className="eyebrow text-primary">One home for focused AI products</p>
+          <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.04] sm:text-6xl lg:text-7xl">
+            AI products built for the jobs real life hands you.
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-5 sm:text-xl">
-            Explore {WORKFLOWS.length} focused AI products for travel, money, home and business.
-            Each is built, owned and operated by Aicyclopedia.
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-xl">
+            Aicyclopedia builds and runs a family of products, each made for one specific job: a
+            trip on points, a tax-season paper trail, a permit, a bill that looks wrong. You bring
+            what you have. You leave with something you can act on.
           </p>
 
-          <form onSubmit={onSubmit} role="search" className="mt-7 max-w-3xl sm:mt-9">
+          <form onSubmit={onSubmit} role="search" className="mt-7 max-w-3xl sm:mt-10">
             <label
               htmlFor="task"
               className="font-display text-xl font-semibold tracking-tight sm:text-2xl"
             >
-              Describe your job
+              What do you need to get done?
             </label>
             <div className="mt-3 flex items-center gap-2 rounded-2xl border border-input bg-card p-2 shadow-(--shadow-lift) focus-within:border-primary focus-within:ring-3 focus-within:ring-ring/25 sm:p-3">
               <Search
@@ -118,17 +119,17 @@ function Home() {
               </Button>
             </div>
             <p id="task-hint" className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Matches your words to planned product descriptions only. It doesn't complete tasks.
+              Search matches your words to our product descriptions. It isn't a live AI answer.
             </p>
           </form>
 
-          <div className="mt-6">
-            <p className="eyebrow text-muted-foreground" id="examples-label">
-              Try an example job
+          <div className="mt-5">
+            <p className="sr-only" id="examples-label">
+              Example jobs
             </p>
             <ul
               aria-labelledby="examples-label"
-              className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
+              className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
             >
               {EXAMPLE_TASKS.map((example) => (
                 <li key={example}>
@@ -143,6 +144,15 @@ function Home() {
               ))}
             </ul>
           </div>
+
+          <p className="mt-8 flex max-w-3xl items-start gap-3 rounded-2xl bg-accent p-4 leading-relaxed sm:mt-10 sm:items-center sm:px-5">
+            <Hammer aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary sm:mt-0" strokeWidth={2.5} />
+            <span>
+              <strong className="font-semibold">In development.</strong> All {WORKFLOWS.length}{" "}
+              products are still being built. {previewCount} already have a hands-on preview you
+              can use in your browser.
+            </span>
+          </p>
         </div>
       </section>
 
@@ -151,7 +161,7 @@ function Home() {
         id="results"
         tabIndex={-1}
         aria-labelledby="results-heading"
-        className="shell scroll-mt-6 pt-12 outline-hidden sm:pt-16"
+        className="shell scroll-mt-6 pt-12 outline-hidden sm:pt-20"
       >
         {searching ? (
           <>
@@ -166,7 +176,7 @@ function Home() {
                 </h2>
                 <p role="status" className="mt-3 text-muted-foreground">
                   {results.length === 0
-                    ? "No planned product matches this description."
+                    ? "None of our product descriptions match these words."
                     : `${results.length} ${results.length === 1 ? "product matches" : "products match"} these words, closest first.`}
                 </p>
               </div>
@@ -203,8 +213,8 @@ function Home() {
               <div className="mt-7 rounded-2xl border bg-card p-6 sm:p-10">
                 <h3 className="text-2xl font-semibold">Try a different description.</h3>
                 <p className="mt-3 max-w-2xl text-muted-foreground">
-                  Use broader wording, browse all {WORKFLOWS.length} planned products, or save this
-                  job in your Workspace. Saved jobs stay in this browser.
+                  Use broader wording, browse all {WORKFLOWS.length} products, or save this job in
+                  your Workspace. Saved jobs stay in this browser.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Button className="min-h-11" onClick={() => saveTaskWithToast(trimmed)}>
@@ -221,47 +231,60 @@ function Home() {
         ) : (
           <>
             <div className="max-w-3xl">
-              <p className="eyebrow text-primary">The product roadmap</p>
-              <h2 id="results-heading" className="mt-3 text-3xl font-semibold sm:text-4xl">
-                Find the one made for your job
+              <p className="eyebrow text-primary">Start with the job</p>
+              <h2 id="results-heading" className="mt-3 text-3xl font-semibold sm:text-5xl">
+                From what you have to what you need.
               </h2>
-              <p className="mt-4 text-lg text-muted-foreground">
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
                 {trimmed !== ""
-                  ? "Keep typing—a couple more words about the job will narrow this down."
-                  : "Browse by job type, then open a product to see its planned output, what you would bring and its limits."}
+                  ? "Keep typing. A couple more words about the job will narrow this down."
+                  : "Every product starts from a real situation and ends with something concrete: a brief, a checklist, a letter, a comparison. Here is one example for each."}
               </p>
             </div>
-            <div className="mt-10 space-y-10 sm:mt-12 sm:space-y-12">
+            <div className="mt-10 space-y-12 sm:mt-14 sm:space-y-16">
               {CATEGORIES.map((category, index) => {
                 const items = WORKFLOWS.filter((w) => w.category === category.id);
                 return (
                   <section
                     key={category.id}
                     aria-labelledby={`cat-${category.id}`}
-                    className="grid gap-5 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12"
+                    className="grid gap-5 border-t pt-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:pt-10"
                   >
                     <div>
-                      <p className="eyebrow text-muted-foreground">
-                        0{index + 1} · {items.length} {items.length === 1 ? "product" : "products"}
-                      </p>
+                      <p className="eyebrow text-muted-foreground">0{index + 1}</p>
                       <h3 id={`cat-${category.id}`} className="mt-2 text-2xl font-semibold">
                         {category.name}
                       </h3>
                       <p className="mt-2 text-muted-foreground">{category.blurb}</p>
-                      <Link
-                        to="/workflows"
-                        search={{ category: category.id }}
-                        className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline lg:min-h-0"
-                      >
-                        Browse {category.name}
-                        <ArrowRight aria-hidden="true" className="size-4" />
-                      </Link>
                     </div>
-                    <WorkflowList>
+                    <ul className="space-y-4">
                       {items.map((workflow) => (
-                        <WorkflowRow key={workflow.slug} workflow={workflow} headingLevel={4} />
+                        <li key={workflow.slug} className="rounded-2xl border bg-card p-5 sm:p-7">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                            <p className="eyebrow text-muted-foreground">{workflow.name}</p>
+                            {workflow.preview && <PreviewTag />}
+                          </div>
+                          <h4 className="mt-2 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+                            {workflow.job}
+                          </h4>
+                          <BeforeAfter
+                            bring={workflow.example.bring}
+                            leave={workflow.example.leave}
+                            className="mt-5"
+                          />
+                          <Link
+                            to="/workflows/$slug"
+                            params={{ slug: workflow.slug }}
+                            className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline"
+                          >
+                            {workflow.preview
+                              ? `Try the ${workflow.name} preview`
+                              : `See the plan for ${workflow.name}`}
+                            <ArrowRight aria-hidden="true" className="size-4" />
+                          </Link>
+                        </li>
                       ))}
-                    </WorkflowList>
+                    </ul>
                   </section>
                 );
               })}
@@ -270,33 +293,88 @@ function Home() {
         )}
       </section>
 
-      <section aria-labelledby="starting-point-heading" className="shell pt-16 sm:pt-24">
-        <p className="eyebrow text-primary">A clearer starting point</p>
-        <h2 id="starting-point-heading" className="mt-3 text-3xl font-semibold sm:text-4xl">
-          See the plan behind each product
+      <section aria-labelledby="family-heading" className="mt-16 border-y bg-secondary sm:mt-24">
+        <div className="shell grid gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="eyebrow text-primary">How the names fit together</p>
+            <h2 id="family-heading" className="mt-3 text-3xl font-semibold sm:text-5xl">
+              Aicyclopedia is the home. Each product has its own name.
+            </h2>
+            <div className="mt-5 space-y-4 text-lg leading-relaxed text-muted-foreground">
+              <p>
+                Think of Aicyclopedia as the publisher and each product as a title. PointsGPT is
+                only about award travel. TaxGPT is only about tax paperwork. Each one has its own
+                name, its own page and one job, so it can go deep on that job.
+              </p>
+              <p>
+                Aicyclopedia is where they all live: one place to start, and one team that builds,
+                owns and runs every product here. Nothing on this site is a listing of another
+                company's tool.
+              </p>
+            </div>
+            <Link
+              to="/about"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              Read about Aicyclopedia <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          </div>
+          <div>
+            <p className="rounded-2xl bg-foreground px-5 py-4 font-display text-2xl font-semibold tracking-tight text-background">
+              Aicyclopedia
+              <span className="mt-1 block font-sans text-sm font-normal tracking-normal opacity-80">
+                The company and the front door
+              </span>
+            </p>
+            <ul aria-label="Products by job type" className="mt-3 grid gap-3 sm:grid-cols-2">
+              {CATEGORIES.map((category) => (
+                <li key={category.id} className="rounded-2xl border bg-card p-5">
+                  <p className="eyebrow text-muted-foreground">{category.name}</p>
+                  <ul className="mt-3 space-y-1">
+                    {WORKFLOWS.filter((w) => w.category === category.id).map((workflow) => (
+                      <li key={workflow.slug}>
+                        <Link
+                          to="/workflows/$slug"
+                          params={{ slug: workflow.slug }}
+                          className="inline-flex min-h-9 items-center font-display text-xl font-semibold tracking-tight underline-offset-4 hover:text-primary hover:underline"
+                        >
+                          {workflow.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="common-heading" className="shell pt-16 sm:pt-24">
+        <p className="eyebrow text-primary">What every product shares</p>
+        <h2 id="common-heading" className="mt-3 max-w-3xl text-3xl font-semibold sm:text-4xl">
+          Built around the job, from start to finish.
         </h2>
         <ul className="mt-7 grid gap-4 md:grid-cols-3">
           <li className="rounded-2xl border bg-card p-6 sm:p-7">
-            <p className="eyebrow text-primary">01 · Search</p>
-            <h3 className="mt-3 text-xl font-semibold">Use everyday words</h3>
+            <h3 className="text-xl font-semibold">It starts with your job</h3>
             <p className="mt-3 text-muted-foreground">
-              Describe the job in your own words. Search ranks the relevant product plans, including
-              common synonyms.
+              Each product asks about one situation, in everyday words, and knows where that job
+              usually gets stuck.
             </p>
           </li>
           <li className="rounded-2xl border bg-card p-6 sm:p-7">
-            <p className="eyebrow text-primary">02 · Compare</p>
-            <h3 className="mt-3 text-xl font-semibold">Check outputs and limits</h3>
+            <h3 className="text-xl font-semibold">It uses what you already have</h3>
             <p className="mt-3 text-muted-foreground">
-              Each page explains what the product is planned to produce, what you would bring and
-              what it deliberately won't do.
+              Your balances, your quotes, your bill, your paperwork. Each product page shows
+              exactly what to bring.
             </p>
           </li>
           <li className="rounded-2xl border bg-card p-6 sm:p-7">
-            <p className="eyebrow text-primary">03 · Save</p>
-            <h3 className="mt-3 text-xl font-semibold">Keep your own notes</h3>
+            <h3 className="text-xl font-semibold">You leave with something to use</h3>
             <p className="mt-3 text-muted-foreground">
-              Save a job to your Workspace. It stays in this browser, with no account and no sync.
+              A checklist, a comparison, a letter, a plan. You stay in charge of the decisions and
+              of sending anything.
             </p>
           </li>
         </ul>
@@ -306,8 +384,8 @@ function Home() {
         <div className="rounded-2xl bg-secondary p-6 sm:p-8">
           <h2 className="text-2xl font-semibold">Keep a note of your jobs</h2>
           <p className="mt-3 text-muted-foreground">
-            Your Workspace is a simple browser-local list. Add a task, revisit it here, or clear it
-            whenever you want.
+            Your Workspace is a simple list saved in this browser. Add a job, come back to it, or
+            clear it whenever you want.
           </p>
           <Link
             to="/workspace"
@@ -317,16 +395,16 @@ function Home() {
           </Link>
         </div>
         <div className="rounded-2xl bg-secondary p-6 sm:p-8">
-          <h2 className="text-2xl font-semibold">Why we're building this</h2>
+          <h2 className="text-2xl font-semibold">See every product</h2>
           <p className="mt-3 text-muted-foreground">
-            Most real jobs involve paperwork, numbers and a next step. We're building one focused,
-            owned product per job—not another directory of other companies' tools.
+            Browse all {WORKFLOWS.length} by job type, with what each one asks for and what it
+            gives back.
           </p>
           <Link
-            to="/about"
+            to="/workflows"
             className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline sm:min-h-0"
           >
-            Read about Aicyclopedia <ArrowRight aria-hidden="true" className="size-4" />
+            Browse products <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
       </section>

@@ -31,6 +31,7 @@ const sections: LegalSection[] = [
       <ul>
         <li>There are no accounts. We don't ask for your name, email or payment details.</li>
         <li>Tasks you save are stored in your own browser, not on our servers.</li>
+        <li>What you type into a product preview stays on that page in your browser.</li>
         <li>We count visits without cookies and without identifying you.</li>
       </ul>
     ),
@@ -46,6 +47,12 @@ const sections: LegalSection[] = [
           your device. It is not sent to us, it doesn't sync to other devices, and you can delete
           single tasks or everything from the Workspace page. Clearing your browser's site data
           removes it too.
+        </p>
+        <p>
+          <strong>What you type into a product preview.</strong> Some product pages have a
+          hands-on preview. What you type there is processed in your browser on that page. It is
+          not sent to us, not uploaded and not saved: it is gone when you reload or leave the page,
+          unless you copy or download the result yourself.
         </p>
         <p>
           <strong>What you type in the search.</strong> It is matched against our product descriptions in

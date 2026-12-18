@@ -25,7 +25,7 @@ describe("App routing", () => {
     }
   });
 
-  it("serves Ad Leak Finder through the shared in-development page, not a tool page", () => {
+  it("serves Ad Leak Finder through the shared product page, not a tool page", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
     expect(router.matchRoutes("/workflows/ad-leak-finder").at(-1)?.routeId).toBe("/workflows/$slug");
