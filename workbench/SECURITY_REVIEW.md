@@ -10,7 +10,7 @@ This workbench is a preview in the GitHub repository. It is not yet the live Wor
 - No stock photography or externally licensed images are used. No testimonials, outcome statistics, live award-inventory claims, tax-filing claims, or paid-product claims are made.
 - Privacy, terms, cookies, refunds, and accessibility pages describe the prototype. They need final review when a hosting provider, contact mailbox, billing, or integrations are chosen.
 - The planned contact mailbox is daniel@aicyclopedia.com and is not active yet. Do not present it as a working support channel until configured.
-- The public repository previously contained a development environment file with real-looking API and Supabase credentials. It has been removed from the current branch and ignored, but Git history retains it. Rotate the affected credentials before trusting this repository or deploying an API.
+- Keep environment files and API credentials out of Git. Review server-side secrets before connecting any backend.
 - The separate live WordPress site has unrelated gambling copy visible on its homepage. Clean and audit that site before pointing traffic at a new experience or migrating the domain.
 
 This checklist is an implementation review, not a legal opinion or a claim of complete accessibility or compliance.
