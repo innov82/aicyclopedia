@@ -1,0 +1,220 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Aicyclopedia design system.
+ * Warm paper pages, deep ink panels, electric coral for action and cobalt for
+ * links, focus and "in development". All colors are oklch tokens; components use
+ * the semantic classes mapped in @theme inline, never raw color utilities.
+ */
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-ink: var(--ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-border: var(--ink-border);
+  --color-coral: var(--coral);
+  --color-coral-deep: var(--coral-deep);
+  --color-coral-soft: var(--coral-soft);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-bright: var(--cobalt-bright);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-cobalt-foreground: var(--cobalt-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Paper */
+  --background: oklch(0.982 0.008 85);
+  --foreground: oklch(0.2 0.055 266);
+  --card: oklch(0.995 0.004 85);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --secondary: oklch(0.945 0.012 85);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.955 0.01 85);
+  --muted-foreground: oklch(0.45 0.04 266);
+  --border: oklch(0.88 0.015 266);
+  --input: oklch(0.8 0.025 266);
+
+  /* Ink panels */
+  --ink: oklch(0.185 0.055 266);
+  --ink-raised: oklch(0.245 0.065 266);
+  --ink-foreground: oklch(0.975 0.008 85);
+  --ink-muted: oklch(0.78 0.035 266);
+  --ink-border: oklch(0.36 0.06 266);
+
+  /* Electric accents */
+  --coral: oklch(0.72 0.19 30);
+  --coral-deep: oklch(0.52 0.19 30);
+  --coral-soft: oklch(0.94 0.045 40);
+  --cobalt: oklch(0.47 0.23 264);
+  --cobalt-bright: oklch(0.72 0.15 258);
+  --cobalt-soft: oklch(0.94 0.035 262);
+  --cobalt-foreground: oklch(0.985 0.005 85);
+
+  --primary: var(--coral);
+  --primary-foreground: var(--ink);
+  --accent: var(--cobalt-soft);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.5 0.2 25);
+  --destructive-foreground: oklch(0.985 0.005 85);
+  --ring: var(--cobalt);
+
+  --shadow-lift: 0 24px 60px -28px color-mix(in oklab, var(--ink) 55%, transparent);
+
+  --chart-1: var(--coral);
+  --chart-2: var(--cobalt);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--ink-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Small uppercase label used for section markers and metadata. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Page gutter + max width. */
+@utility shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 640px) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 3rem;
+  }
+}
+
+/* Ink panel with a faint cobalt/coral glow. */
+@utility ink-panel {
+  --ring: var(--cobalt-bright);
+  background-color: var(--color-ink);
+  color: var(--color-ink-foreground);
+  background-image:
+    radial-gradient(
+      60rem 30rem at 85% -10%,
+      color-mix(in oklab, var(--color-cobalt) 55%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      40rem 24rem at -5% 110%,
+      color-mix(in oklab, var(--color-coral) 26%, transparent),
+      transparent 60%
+    );
+}

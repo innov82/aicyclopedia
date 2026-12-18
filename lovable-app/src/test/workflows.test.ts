@@ -1,0 +1,28 @@
+import { describe, expect, it } from "vitest";
+
+import { EXAMPLE_TASKS, WORKFLOWS, searchWorkflows } from "@/lib/workflows";
+
+const top = (query: string) => searchWorkflows(query)[0]?.workflow.slug;
+
+describe("task search", () => {
+  it("ranks the right workflow first for each example task", () => {
+    expect(EXAMPLE_TASKS.map(top)).toEqual(["pointsgpt", "taxgpt", "permit-help", "ad-leak-finder"]);
+  });
+
+  it("matches synonyms that aren't in the workflow text", () => {
+    expect(top("adwords budget")).toBe("ad-leak-finder");
+    expect(top("airfare to tokyo")).toBe("pointsgpt");
+    expect(top("contest a hospital charge")).toBe("bill-dispute-helper");
+    expect(top("do I need a licence for a fence")).toBe("permit-help");
+  });
+
+  it("returns nothing for jobs outside the catalogue or empty input", () => {
+    expect(searchWorkflows("write a wedding speech")).toEqual([]);
+    expect(searchWorkflows("   ")).toEqual([]);
+    expect(searchWorkflows("help me with the")).toEqual([]);
+  });
+
+  it("has exactly one working workflow", () => {
+    expect(WORKFLOWS.filter((w) => w.status === "try-now").map((w) => w.slug)).toEqual(["ad-leak-finder"]);
+  });
+});
