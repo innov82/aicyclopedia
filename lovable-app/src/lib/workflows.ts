@@ -212,7 +212,7 @@ export function isCategoryId(value: unknown): value is CategoryId {
 export const EXAMPLE_TASKS: readonly string[] = [
   "Find flights with my points",
   "Get ready for tax season",
-  "Figure out a permit",
+  "Check if my deck needs a permit",
   "Find wasted ad spend",
 ];
 
