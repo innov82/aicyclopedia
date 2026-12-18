@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111824">
+  <title>Aicyclopedia — Come with a job. Leave with progress.</title>
+  <meta name="description" content="Try practical Aicyclopedia workflows for travel, money, home and business.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="logo" href="./index.html" aria-label="Aicyclopedia home"><span class="mark">A</span><span>Aicyclopedia</span></a>
+      <nav aria-label="Main navigation"><a href="#workflows">Workflows</a><a href="#why">How it works</a><a href="#workspace">My workspace <span id="saved-count" class="count" hidden>0</span></a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow"><span class="spark"></span> AI THAT HELPS YOU DO THINGS</p>
+          <h1>Come with a job.<br><em>Leave with progress.</em></h1>
+          <p class="hero-copy">Find a flight with your points. Prepare for tax season. Figure out a permit. Find wasted ad spend. Start with what you need to get done.</p>
+          <form id="task-form" role="search">
+            <label for="task">What do you need to get done?</label>
+            <div class="search-box"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="task" type="search" autocomplete="off" placeholder="Describe your task in a few words"><button type="submit">Find a workflow</button></div>
+          </form>
+          <div class="examples"><span>TRY:</span><button data-example="Find flights with my points">Flights with points</button><button data-example="Get ready for taxes">Tax season</button><button data-example="Find wasted Google Ads spend">Wasted ad spend</button></div>
+        </div>
+        <aside class="hero-note" aria-label="How Aicyclopedia works">
+          <div class="note-top"><span class="little-mark">✳</span><span>THE IDEA</span></div>
+          <p>Less browsing.<br><strong>More doing.</strong></p>
+          <div class="note-line"></div>
+          <div class="note-item"><span>01</span>Tell us the job</div>
+          <div class="note-item"><span>02</span>Try a focused workflow</div>
+          <div class="note-item"><span>03</span>Leave with something useful</div>
+          <div class="note-bottom">Built around tasks, not tool lists.</div>
+        </aside>
+      </div>
+    </section>
+    <section id="workflows" class="shell section">
+      <div class="section-heading"><div><p class="eyebrow dark">THE WORKBENCH</p><h2>Find your starting point.</h2><p>Every experience here is an Aicyclopedia workflow. Availability is shown on each one.</p></div><span class="section-number">01 / EXPLORE</span></div>
+      <div class="filters" role="group" aria-label="Filter workflows">
+        <button class="active" data-category="all" aria-pressed="true">All</button>
+        <button data-category="travel" aria-pressed="false">Travel & points</button>
+        <button data-category="money" aria-pressed="false">Money & taxes</button>
+        <button data-category="home" aria-pressed="false">Home & property</button>
+        <button data-category="business" aria-pressed="false">Business</button>
+      </div>
+      <div id="result-summary" class="result-summary" role="status"></div>
+      <div id="cards" class="cards"></div>
+      <div id="no-results" class="no-results" hidden><h3>We haven't built that workflow yet.</h3><p>Save the task to your workspace and check back as Aicyclopedia grows.</p><button id="save-unknown" class="action">Save this task</button></div>
+    </section>
+    <section id="workspace" class="workspace-band">
+      <div class="shell workspace-grid"><div><p class="eyebrow">YOUR SPACE</p><h2>Keep the jobs you want to tackle.</h2><p>Save a task while you browse. Your list stays in this browser only, and you can remove it any time.</p></div><div class="workspace-panel"><div class="panel-head"><strong>My saved tasks</strong><button id="clear-saved" class="text-button" hidden>Clear all</button></div><div id="saved-list"></div></div></div>
+    </section>
+    <section id="why" class="shell section why"><p class="eyebrow dark">THE BIGGER PICTURE</p><h2>One place. Many useful jobs.</h2><div class="why-grid"><div><span>01</span><h3>Start with a need</h3><p>Describe what you want done in your words. We'll point to a relevant Aicyclopedia experience.</p></div><div><span>02</span><h3>Try the work</h3><p>Working experiences are clearly marked. Upcoming ideas show what they aim to deliver.</p></div><div><span>03</span><h3>Build on progress</h3><p>Today you can save tasks in this browser. Connected accounts and ongoing case histories are future work.</p></div></div></section>
+  </main>
+  <footer><div class="shell footer"><span class="logo"><span class="mark">A</span><span>Aicyclopedia</span></span><span>Practical AI for the things you need to do.</span><span>Early workbench preview · 2026</span></div></footer>
+  <dialog id="detail"><button id="close-detail" class="close" aria-label="Close">×</button><div id="detail-body"></div></dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>

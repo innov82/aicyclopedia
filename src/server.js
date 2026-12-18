@@ -1,37 +1,27 @@
-// server.js
-
 const express = require("express");
 const http = require("http");
+const path = require("path");
 const cors = require("cors");
-const {
-    fetchPage
-} = require("./services/chat")
+const router = require("./routes");
 
 const app = express();
 const port = process.env.PORT || 5000;
 
-// Middleware
 app.use(cors({ origin: "*" }));
 app.options("*", cors());
-
-// Import routes
-const router = require("./routes");
-
-
-app.use("/", router);
-
 app.use(express.json());
+
+// The Aicyclopedia workbench is the app's front door. The old API routes
+// remain available for now, but the homepage no longer returns their placeholder.
+app.use(express.static(path.join(__dirname, "..", "workbench")));
+app.use("/", router);
 
 const server = http.createServer(app);
 
-// setInterval(fetchPage, 1000 * 60 * 60 * 24);
-// fetchPage();
-
 module.exports = {
-    start: () => {
-        server.listen(port, () => {
-            console.log(`Server listening on port ${port}`);
-        });
-    },
+  start: () => {
+    server.listen(port, () => {
+      console.log(`Server listening on port ${port}`);
+    });
+  },
 };
-
