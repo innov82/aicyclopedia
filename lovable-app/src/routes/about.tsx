@@ -31,8 +31,8 @@ function About() {
 
   return (
     <>
-      <PageIntro eyebrow="About" title="One front door to products we build ourselves.">
-        Aicyclopedia is one home for focused AI products, each made for a single real-world job.
+      <PageIntro eyebrow="About" title="One place to bring the job. One place to see it through.">
+        Aicyclopedia is building focused products that take everyday jobs from the first step to a clear outcome.
       </PageIntro>
 
       <div className="shell space-y-20 pt-14 sm:pt-20">
@@ -42,21 +42,17 @@ function About() {
           </h2>
           <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
             <p>
-              Most jobs people bring to AI aren't questions. They're tasks with paperwork, numbers
-              and a next step: planning a trip around points, getting ready for tax season, working
-              out a permit, finding where an ad budget is leaking.
+              A wrong bill needs a dispute sent and followed up. A home project needs a permit
+              application and an answer. A trip on points needs an itinerary you can book. These
+              jobs have steps, people to contact and loose ends to close.
             </p>
             <p>
               Aicyclopedia is one front door to a portfolio of focused products that we build, own
-              and operate ourselves, each shaped around a single job and the thing you should walk
-              away with. Names like PointsGPT, Ad Leak Finder and TaxGPT are individual products
-              with their own pages. Aicyclopedia is where you start.
+              and operate ourselves. Each one has a specific job, a clear path through it and a
+              way to follow its progress. Names like PointsGPT, Ad Leak Finder and TaxGPT are
+              individual products. Aicyclopedia is the front door for all of them.
             </p>
-            <p className="text-muted-foreground">
-              It is not a directory of other companies' tools: nothing here is a listing, referral
-              or resale of someone else's product. And it is not a chatbot that improvises an
-              answer to anything you type.
-            </p>
+            <p className="text-muted-foreground">You approve important decisions. The products we are building handle the follow-through and keep the next step visible.</p>
           </div>
         </section>
 
@@ -67,8 +63,7 @@ function About() {
           <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
             <p>
               All {WORKFLOWS.length} products, {WORKFLOWS.map((w) => w.name).join(", ")}, are in
-              development. Each page shows the job, an example, what you bring, what you get and
-              how it works.
+              development. Each page shows the intended full service and what you would bring to get started.
             </p>
             <p>
               {WORKFLOWS.filter((w) => w.preview !== null).length} of them have a hands-on preview
@@ -94,9 +89,9 @@ function About() {
           </h2>
           <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
             <p>
-              A product is released when someone can bring the job and leave with something they
-              can use. Capabilities will then be expanded based on real task
-              completion and feedback. We don't have release dates to share.
+              We will test each product against real jobs: whether it reaches the next meaningful
+              step, follows up when needed and gives a clear end state. The previews let people
+              explore early pieces while the full services are built. We don't have release dates to share.
             </p>
             <p className="text-muted-foreground">
               This site doesn't have a feedback or sign-up form yet, so we can't follow up with
