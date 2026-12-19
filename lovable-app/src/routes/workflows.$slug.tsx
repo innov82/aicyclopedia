@@ -88,7 +88,7 @@ function WorkflowDetail() {
         }
         title={workflow.name}
       >
-        <p>{workflow.job}.</p>
+        <p>{workflow.promise}</p>
         {Preview && (
           <Button asChild size="lg" className="mt-6 min-h-12 px-6 text-base font-semibold">
             <a href="#preview">
@@ -102,7 +102,7 @@ function WorkflowDetail() {
       <div className="shell space-y-14 pt-10 sm:space-y-20 sm:pt-16">
         <section aria-labelledby="the-job" className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
           <div>
-            <p className="eyebrow text-primary">The job</p>
+            <p className="eyebrow text-primary">The full product we're building</p>
             <h2 id="the-job" className="mt-3 text-3xl font-semibold">
               {workflow.job}
             </h2>
@@ -129,7 +129,7 @@ function WorkflowDetail() {
           </section>
           <section aria-labelledby="produces">
             <h2 id="produces" className="text-xl font-semibold">
-              What you get
+              The intended outcome
             </h2>
             <ul className="mt-4 space-y-3">
               {workflow.produces.map((item) => (
@@ -141,7 +141,7 @@ function WorkflowDetail() {
           </section>
           <section aria-labelledby="steps">
             <h2 id="steps" className="text-xl font-semibold">
-              How it works
+              The planned journey
             </h2>
             <ol className="mt-4 space-y-3">
               {workflow.steps.map((item, index) => (
