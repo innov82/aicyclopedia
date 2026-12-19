@@ -20,6 +20,8 @@ export interface Workflow {
   /** The job in the visitor's words. */
   job: string;
   summary: string;
+  /** The end-to-end service we are building, distinct from the current preview. */
+  promise: string;
   /** A concrete before and after: what a person arrives with and the thing they leave with. */
   example: { bring: string; leave: string };
   /** What the visitor brings. */
@@ -62,27 +64,27 @@ export const WORKFLOWS: readonly Workflow[] = [
     name: "Ad Leak Finder",
     category: "business",
     status: "in-development",
-    job: "Find search terms that may be wasting ad spend",
+    job: "Find and fix the clicks wasting your ad budget",
     summary:
-      "A reviewer for your Google Ads Search terms report. It picks out the terms that look like job seekers, freebie hunters or do-it-yourselfers, and the ones that spent money without a recorded conversion, so you can decide what to cut.",
+      "We review your search terms, show you the spend that needs attention, prepare the changes, and keep checking the account after you approve them.",
+    promise: "We flag costly searches, put the proposed exclusions in front of you, apply approved changes when account access is connected, and monitor what happens next.",
     example: {
       bring: "A Search terms export with 2,400 rows and a hunch that some of those clicks will never buy.",
-      leave: "A short review list: each term with the reason it was picked out and what it cost, ready to work through in a spreadsheet.",
+      leave: "A clear action list, approved exclusions applied to the account, and a follow-up showing whether irrelevant spend fell.",
     },
     inputs: ["A Search terms report exported from Google Ads as a CSV", "The spend level at which a term with no conversions deserves a look"],
     produces: [
       "The search terms worth reviewing, each with the reason it was picked out",
       "The spend behind those terms, as a prompt to review rather than confirmed waste",
-      "A review CSV to download and work through",
+      "An approved change list and ongoing checks on search quality",
     ],
     steps: [
-      "Export your Search terms report from Google Ads.",
-      "Set your review threshold.",
-      "Go through the picked-out terms and their reasons, then download the list.",
+      "Connect your account and set a review threshold.",
+      "Approve the changes we recommend, with the reason and spend shown for each.",
+      "We apply authorized changes and keep checking the search terms afterward.",
     ],
     notes: [
-      "You make every change yourself in Google Ads. Ad Leak Finder never edits your account or adds negative keywords.",
-      "The first version uses fixed rules rather than an AI model.",
+      "The current CSV reviewer is an unreleased, fixed-rule prototype. Account connections and ongoing changes are part of the planned product.",
     ],
     preview: null,
     keywords: [
@@ -96,27 +98,28 @@ export const WORKFLOWS: readonly Workflow[] = [
     name: "PointsGPT",
     category: "travel",
     status: "in-development",
-    job: "Plan a trip around the points you already have",
+    job: "Turn your points into a trip you can actually book",
     summary:
-      "An award-travel planner that starts from the points you hold and the trip you want, then lays out where to look first and what to compare.",
+      "We look for award options that fit your dates and balances, compare the real cash cost, and guide you through the transfer and booking before availability disappears.",
+    promise: "We find bookable options, compare points and cash, help you choose, then guide the transfer and booking with a final itinerary check.",
     example: {
       bring: "180,000 card points, 62,000 airline miles and a plan to take two people to Lisbon in May.",
-      leave: "A one-page trip brief and a search checklist: which balance to check first, in what order, and what to compare before you move any points.",
+      leave: "A short list of available flights with the total points and fees, plus help getting the chosen itinerary booked.",
     },
     inputs: ["Your points and miles balances", "Where and roughly when you want to go", "How flexible you are"],
     produces: [
       "A shortlist of programs and transfer paths worth checking for your trip",
-      "A step-by-step search plan to run on the airline and hotel sites",
+      "A shortlist of current, bookable options with points, fees and cash comparisons",
       "Notes on the trade-offs: cash or points, dates, cabins and stops",
     ],
     steps: [
-      "List the balances you hold.",
-      "Describe the trip: where, roughly when, who's going and how flexible you are.",
-      "Follow the search plan on each program's site and note what you find.",
+      "Tell us your balances, dates, destinations and flexibility.",
+      "Review available options and choose the itinerary that fits.",
+      "Complete the transfer and booking with guided checks before and after.",
     ],
     notes: [
-      "PointsGPT doesn't see live award seats. You confirm availability and current program rules on each program's own site before moving points.",
-      "It never books travel or signs in to your loyalty accounts.",
+      "Today's preview makes a planning brief from your inputs. Live award searches, transfer guidance and booking support are planned, not available yet.",
+      "Award availability and program terms can change before booking.",
     ],
     preview: "Build a trip planning brief and search checklist from your own balances.",
     keywords: [
@@ -129,26 +132,27 @@ export const WORKFLOWS: readonly Workflow[] = [
     name: "TaxGPT",
     category: "money",
     status: "in-development",
-    job: "Get your paperwork organized before tax season",
+    job: "Get tax season handled without chasing paperwork",
     summary:
-      "A tax preparation organizer: a checklist of the documents your year usually calls for, what's still missing, and a tidy summary to hand to whoever prepares your return.",
+      "We gather the documents your situation calls for, follow up on what's missing, organize the packet, and track the handoff to your tax professional through filing.",
+    promise: "We build your document list, chase missing items with you, assemble a clean packet for your preparer, and track open requests until the return is ready to file.",
     example: {
       bring: "A salaried job, some freelance income, a mortgage and a drawer of half-sorted paperwork.",
-      leave: "A document checklist showing what's in hand and what's still to get, plus a summary for your preparer.",
+      leave: "An organized packet for your preparer, fewer last-minute requests, and a clear view of what still needs your attention.",
     },
     inputs: ["A few facts about your year: work, home, family, investments", "The documents you've already collected"],
     produces: [
       "A personal document checklist with what's in hand and what's missing",
       "A dated to-do list for the weeks before you file",
-      "An organized summary for your preparer or your own tax software",
+      "An organized packet and a tracked handoff to your tax preparer",
     ],
     steps: [
-      "Tick what applied to your year.",
-      "Mark each document as in hand or still to get.",
-      "Take the checklist and summary to your preparer or your tax software.",
+      "Tell us what happened during your tax year.",
+      "Collect documents and work through requests for anything missing.",
+      "Review the packet with your preparer and track requests until filing is ready.",
     ],
     notes: [
-      "TaxGPT organizes paperwork. It doesn't file a return or give tax advice; your preparer or the IRS instructions decide what you need.",
+      "Today's preview only builds a document checklist. Document collection and preparer handoff are planned; a licensed tax professional remains responsible for tax advice and filing.",
     ],
     preview: "Build a document checklist for your year and mark what you already have.",
     keywords: [
@@ -161,26 +165,27 @@ export const WORKFLOWS: readonly Workflow[] = [
     name: "Permit Help",
     category: "home",
     status: "in-development",
-    job: "Work out whether your project needs a permit",
+    job: "Get the right permit for your home project",
     summary:
-      "A permit preflight for your city: describe the project and where it is, and arrive at the permit office with the right questions and the paperwork they usually ask for.",
+      "We identify the local requirements, help assemble the application, track the submission and requests for changes, and keep the project moving toward an answer.",
+    promise: "We check the local process, prepare the application with you, submit it where authorized, and track corrections and status until the authority gives a decision.",
     example: {
       bring: "A 12 × 16 ft deck you want to build behind your house, and no idea who to call.",
-      leave: "A one-page project summary and an ordered list of questions for your local permit office.",
+      leave: "A prepared application and one place to see what the permit office still needs and when it responds.",
     },
     inputs: ["Your city or county", "A plain description of the project"],
     produces: [
       "A preflight checklist: the permit types to ask about and the documents usually requested",
-      "Questions for your local permit office, in order",
-      "A one-page project summary to send or bring with you",
+      "A prepared application and requested supporting documents",
+      "A status record of submissions, corrections and responses",
     ],
     steps: [
-      "Describe the project and where it is.",
-      "Tick the kinds of work involved.",
-      "Take the summary and questions to your permit office.",
+      "Describe the project and confirm your jurisdiction.",
+      "Review the application and authorize submission where available.",
+      "Track requests for changes and the final decision in one place.",
     ],
     notes: [
-      "Your local permit office decides what's required. Permit Help gets you ready for that conversation; it doesn't rule on your project or submit applications.",
+      "Today's preview only prepares questions and a project summary. Submission and tracking are planned. Your local authority decides the requirements and outcome.",
     ],
     preview: "Turn your project details into a one-page summary and questions for your permit office.",
     keywords: [
@@ -193,26 +198,27 @@ export const WORKFLOWS: readonly Workflow[] = [
     name: "Bill Dispute Helper",
     category: "money",
     status: "in-development",
-    job: "Push back on a bill that looks wrong",
+    job: "Dispute a wrong bill and stay on it until there's an answer",
     summary:
-      "Turn a confusing bill into a clear dispute: which charges you're questioning, what you're asking for, and a letter and call notes you send and use yourself.",
+      "We find the charges to challenge, send the dispute on your behalf once you approve it, follow up with the company, and track the response through resolution.",
+    promise: "We check the charges, prepare the evidence and letter, send it with your approval, then follow up and keep a record until the company responds and the case is resolved or your next step is clear.",
     example: {
       bring: "A hospital statement for 680.00 with the same blood test listed twice.",
-      leave: "A factual dispute letter you can edit and send, and a call sheet to record who you spoke to and what they agreed.",
+      leave: "A dispute sent on your behalf, a record of every response, and a clear resolution or next step.",
     },
     inputs: ["The bill or statement", "What you think is wrong and what you've tried so far"],
     produces: [
       "A plain list of the charges you're questioning and the amount in dispute",
-      "A dispute letter and call notes, ready for you to edit and send",
-      "A log of who you spoke to, when, and what they agreed to do",
+      "A dispute letter sent after your approval, with supporting evidence",
+      "A case timeline of follow-ups, responses and resolution",
     ],
     steps: [
-      "Enter the charges and tick the ones you're disputing.",
-      "Pick your reason and what you're asking for.",
-      "Edit the letter, send it yourself, and keep the call notes as you follow up.",
+      "Show us the bill and the charges you question.",
+      "Review and approve the dispute and supporting evidence.",
+      "We send it, follow up, and track responses until there is a resolution or clear next step.",
     ],
     notes: [
-      "You send the letter and make the calls. The helper doesn't contact the company, give legal advice or predict the outcome.",
+      "Today's preview only drafts a letter and call notes in your browser. Sending and follow-up are planned, require your approval, and cannot guarantee an adjustment.",
     ],
     preview: "Enter the charges and your reason to draft a dispute letter and call notes.",
     keywords: [
@@ -225,26 +231,27 @@ export const WORKFLOWS: readonly Workflow[] = [
     name: "Quote Check",
     category: "home",
     status: "in-development",
-    job: "Compare contractor quotes line by line",
+    job: "Choose a contractor with the scope and price clear",
     summary:
-      "Put contractor quotes side by side on the same terms, so you can see what each one includes, leaves out or words loosely before you sign.",
+      "We put the bids on equal footing, get missing scope clarified with your approval, and help you confirm the final terms before you sign.",
+    promise: "We compare the bids, prepare questions for each contractor, help send and track the answers, then present a final side-by-side decision and scope to confirm.",
     example: {
       bring: "Two roofing quotes that are 3,100.00 apart and laid out completely differently.",
-      leave: "A side-by-side table on matching line items, the gaps in each quote, and the questions to send each contractor.",
+      leave: "Clarified bids on equal terms, written answers to the important questions, and a confident choice before signing.",
     },
     inputs: ["Two or more written quotes for the same job", "What matters most to you: price, timing or scope"],
     produces: [
       "A side-by-side comparison on matching line items",
       "The gaps and loose wording in each quote",
-      "Follow-up questions to send before you sign",
+      "Tracked questions and a final comparison after contractors reply",
     ],
     steps: [
-      "Enter each quote's line items, total and terms.",
-      "Check the side-by-side table and the items only one quote lists.",
-      "Send each contractor their follow-up questions.",
+      "Share each quote and tell us what matters most.",
+      "Review the gaps and approve questions for the contractors.",
+      "Compare the written replies and confirm the final scope before signing.",
     ],
     notes: [
-      "Quote Check compares what's written. It doesn't judge whether a price is fair for your area or vouch for a contractor.",
+      "Today's preview only compares what you enter. Contractor outreach and response tracking are planned; the final hiring decision stays with you.",
     ],
     preview: "Enter two quotes to see them side by side with follow-up questions for each contractor.",
     keywords: [

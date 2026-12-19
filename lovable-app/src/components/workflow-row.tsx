@@ -48,7 +48,8 @@ export function WorkflowRow({
           <StatusBadge status={workflow.status} />
           {workflow.preview && <PreviewTag />}
         </div>
-        <p className="mt-2 text-base text-muted-foreground sm:text-lg">{workflow.job}</p>
+        <p className="mt-2 text-base font-medium sm:text-lg">{workflow.job}</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">{workflow.promise}</p>
         {(showCategory || (matchedTerms && matchedTerms.length > 0)) && (
           <p className="eyebrow mt-3 leading-relaxed text-muted-foreground">
             {showCategory && getCategory(workflow.category).name}
