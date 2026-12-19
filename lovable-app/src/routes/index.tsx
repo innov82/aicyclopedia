@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookmarkPlus, Hammer, Search } from "lucide-react";
+import { ArrowRight, BookmarkPlus, Check, CircleCheck, FileText, Hammer, Search, Send } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { z } from "zod";
 
@@ -17,9 +17,9 @@ import {
 
 const MAX_QUERY = 200;
 
-const TITLE = "Aicyclopedia — focused AI products for real-world jobs";
+const TITLE = "Aicyclopedia — one place to get life's jobs done";
 const DESCRIPTION =
-  "One home for focused AI products that Aicyclopedia builds and runs, each made for one real-world job in travel, money, home or business. In development, with hands-on previews.";
+  "One place for focused products that handle real jobs from first step to follow-up. Explore what Aicyclopedia is building for money, travel, home and business.";
 
 export const Route = createFileRoute("/")({
   validateSearch: z.object({ q: z.string().optional() }),
@@ -74,19 +74,46 @@ function Home() {
 
   return (
     <>
-      <section className="border-b">
+      <section className="overflow-hidden border-b bg-hero-stage">
         <div className="shell pb-12 pt-8 sm:pb-20 sm:pt-16">
-          <p className="eyebrow text-primary">One home for focused AI products</p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.04] sm:text-6xl lg:text-7xl">
-            AI products built for the jobs real life hands you.
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-xl">
-            Aicyclopedia builds and runs a family of products, each made for one specific job: a
-            trip on points, a tax-season paper trail, a permit, a bill that looks wrong. You bring
-            what you have. You leave with something you can act on.
-          </p>
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:gap-12">
+            <div>
+              <p className="eyebrow text-primary">One place. The whole job.</p>
+              <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.04] sm:text-6xl lg:text-[4.5rem]">
+                Life has enough loose ends. <span className="text-primary">We handle the follow-through.</span>
+              </h1>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-xl">
+                Aicyclopedia is building one home for the jobs that eat up your time. Dispute a
+                wrong bill, get a permit moving, make your points into a real trip, or stop wasting
+                ad spend. Each focused product takes a job from first step to a clear outcome.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Button asChild size="lg" className="min-h-12 px-6 text-base font-semibold">
+                  <a href="#results">Explore the products <ArrowRight aria-hidden="true" /></a>
+                </Button>
+                <Button asChild variant="outline" size="lg" className="min-h-12 px-6 text-base">
+                  <Link to="/workflows/$slug" params={{ slug: "bill-dispute-helper" }}>See an example</Link>
+                </Button>
+              </div>
+            </div>
+            <div className="hero-visual relative rounded-[2rem] border border-primary/15 p-5 shadow-(--shadow-lift) sm:p-8" aria-label="Illustration of a bill dispute progressing from review to follow-up">
+              <div className="absolute -right-6 -top-6 size-44 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
+              <div className="relative rounded-2xl border border-primary/10 bg-card p-5 shadow-(--shadow-lift) sm:p-7">
+                <div className="flex items-center justify-between gap-3 border-b pb-5">
+                  <div><p className="eyebrow text-primary">Example case</p><p className="mt-2 font-display text-xl font-semibold sm:text-2xl">A bill that looks wrong</p></div>
+                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-accent text-primary"><FileText aria-hidden="true" /></span>
+                </div>
+                <ol className="mt-6 space-y-5">
+                  <li className="flex gap-3"><CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" /><div><p className="font-semibold">Review the charges</p><p className="text-sm text-muted-foreground">Find the error and gather the facts.</p></div></li>
+                  <li className="flex gap-3"><Send aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" /><div><p className="font-semibold">Send your approved dispute</p><p className="text-sm text-muted-foreground">We take care of the letter and delivery.</p></div></li>
+                  <li className="flex gap-3"><Check aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" /><div><p className="font-semibold">Follow through to an answer</p><p className="text-sm text-muted-foreground">Track replies, next steps and resolution.</p></div></li>
+                </ol>
+              </div>
+              <p className="relative mt-4 px-1 text-xs font-medium text-muted-foreground">Illustration of the full service being built · Products are in development</p>
+            </div>
+          </div>
 
-          <form onSubmit={onSubmit} role="search" className="mt-7 max-w-3xl sm:mt-10">
+          <form onSubmit={onSubmit} role="search" className="mt-12 max-w-3xl sm:mt-16">
             <label
               htmlFor="task"
               className="font-display text-xl font-semibold tracking-tight sm:text-2xl"
@@ -119,7 +146,7 @@ function Home() {
               </Button>
             </div>
             <p id="task-hint" className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Search matches your words to our product descriptions. It isn't a live AI answer.
+              Search our products by the job you need done.
             </p>
           </form>
 
@@ -238,7 +265,7 @@ function Home() {
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
                 {trimmed !== ""
                   ? "Keep typing. A couple more words about the job will narrow this down."
-                  : "Every product starts from a real situation and ends with something concrete: a brief, a checklist, a letter, a comparison. Here is one example for each."}
+                  : "Every product is designed to carry a task beyond the first draft. Here is what we are building across travel, money, home and business."}
               </p>
             </div>
             <div className="mt-10 space-y-12 sm:mt-14 sm:space-y-16">
@@ -267,6 +294,7 @@ function Home() {
                           <h4 className="mt-2 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                             {workflow.job}
                           </h4>
+                          <p className="mt-3 leading-relaxed text-muted-foreground">{workflow.promise}</p>
                           <BeforeAfter
                             bring={workflow.example.bring}
                             leave={workflow.example.leave}
@@ -307,9 +335,8 @@ function Home() {
                 name, its own page and one job, so it can go deep on that job.
               </p>
               <p>
-                Aicyclopedia is where they all live: one place to start, and one team that builds,
-                owns and runs every product here. Nothing on this site is a listing of another
-                company's tool.
+              Aicyclopedia is where they all live: one place to start, one place to see progress,
+              and one team responsible for building the follow-through into every product.
               </p>
             </div>
             <Link
@@ -353,7 +380,7 @@ function Home() {
       <section aria-labelledby="common-heading" className="shell pt-16 sm:pt-24">
         <p className="eyebrow text-primary">What every product shares</p>
         <h2 id="common-heading" className="mt-3 max-w-3xl text-3xl font-semibold sm:text-4xl">
-          Built around the job, from start to finish.
+          One stop, all the way through.
         </h2>
         <ul className="mt-7 grid gap-4 md:grid-cols-3">
           <li className="rounded-2xl border bg-card p-6 sm:p-7">
@@ -371,10 +398,10 @@ function Home() {
             </p>
           </li>
           <li className="rounded-2xl border bg-card p-6 sm:p-7">
-            <h3 className="text-xl font-semibold">You leave with something to use</h3>
+            <h3 className="text-xl font-semibold">We stay with the job</h3>
             <p className="mt-3 text-muted-foreground">
-              A checklist, a comparison, a letter, a plan. You stay in charge of the decisions and
-              of sending anything.
+              Approve the important decisions. The full products are designed to handle the next
+              steps, track replies and show you where things stand until there is an answer.
             </p>
           </li>
         </ul>
